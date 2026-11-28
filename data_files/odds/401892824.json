@@ -1,0 +1,20 @@
+{
+  "game_id": "401892824",
+  "home_team": "BOS",
+  "away_team": "VAN",
+  "start_time": "2026-11-29T22:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-11-28T23:03:58+00:00",
+      "provider": "DraftKings",
+      "home_ml": -285,
+      "away_ml": 230,
+      "total": 6.5,
+      "over_odds": -108,
+      "under_odds": -112,
+      "home_pl_odds": -110,
+      "away_pl_odds": -110,
+      "home_pl_line": -1.5
+    }
+  ]
+}
