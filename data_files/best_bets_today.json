@@ -1,10 +1,25 @@
 {
   "meta": {
     "sport": "NHL",
-    "generated_at": "2026-11-29T11:33:57.798275+00:00",
+    "generated_at": "2026-11-30T07:04:51.938972+00:00",
     "model_version": "1.0.0",
-    "season": "2026",
-    "notes": "No NHL picks for 2026-11-29"
+    "season": "2026"
   },
-  "bets": []
+  "bets": [
+    {
+      "game_date": "2026-11-30",
+      "game_time": "7:30 PM ET",
+      "game": "CHI @ WPG",
+      "home_team": "WPG",
+      "away_team": "CHI",
+      "bet_type": "Moneyline",
+      "pick": "CHI",
+      "confidence": 0.3399,
+      "edge": 0.0368,
+      "tier": "Strong",
+      "odds": "+230",
+      "line": null,
+      "notes": "Legacy"
+    }
+  ]
 }
