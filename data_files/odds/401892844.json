@@ -1,0 +1,20 @@
+{
+  "game_id": "401892844",
+  "home_team": "OTT",
+  "away_team": "NJD",
+  "start_time": "2026-12-04T00:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-02T17:05:32+00:00",
+      "provider": "Draft Kings",
+      "home_ml": -120,
+      "away_ml": 100,
+      "total": 6.5,
+      "over_odds": 114,
+      "under_odds": -135,
+      "home_pl_odds": 195,
+      "away_pl_odds": -238,
+      "home_pl_line": -1.5
+    }
+  ]
+}

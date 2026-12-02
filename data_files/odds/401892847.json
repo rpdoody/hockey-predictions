@@ -1,0 +1,20 @@
+{
+  "game_id": "401892847",
+  "home_team": "PHI",
+  "away_team": "NYI",
+  "start_time": "2026-12-04T00:30Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-02T17:05:32+00:00",
+      "provider": "Draft Kings",
+      "home_ml": -108,
+      "away_ml": -112,
+      "total": 5.5,
+      "over_odds": -125,
+      "under_odds": 105,
+      "home_pl_odds": -250,
+      "away_pl_odds": 205,
+      "home_pl_line": 1.5
+    }
+  ]
+}

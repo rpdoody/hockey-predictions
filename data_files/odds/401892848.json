@@ -1,0 +1,20 @@
+{
+  "game_id": "401892848",
+  "home_team": "CAR",
+  "away_team": "CBJ",
+  "start_time": "2026-12-04T00:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-02T17:05:32+00:00",
+      "provider": "Draft Kings",
+      "home_ml": -310,
+      "away_ml": 250,
+      "total": 5.5,
+      "over_odds": -142,
+      "under_odds": 120,
+      "home_pl_odds": -142,
+      "away_pl_odds": 120,
+      "home_pl_line": -1.5
+    }
+  ]
+}

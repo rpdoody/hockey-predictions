@@ -1,0 +1,20 @@
+{
+  "game_id": "401892843",
+  "home_team": "TOR",
+  "away_team": "FLA",
+  "start_time": "2026-12-04T00:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-02T17:05:32+00:00",
+      "provider": "Draft Kings",
+      "home_ml": 124,
+      "away_ml": -148,
+      "total": 6.5,
+      "over_odds": 105,
+      "under_odds": -125,
+      "home_pl_odds": -205,
+      "away_pl_odds": 170,
+      "home_pl_line": 1.5
+    }
+  ]
+}
