@@ -1,40 +1,10 @@
 {
   "meta": {
     "sport": "NHL",
-    "generated_at": "2026-12-01T11:37:34.839166+00:00",
+    "generated_at": "2026-12-02T07:07:52.250553+00:00",
     "model_version": "1.0.0",
-    "season": "2026"
+    "season": "2026",
+    "notes": "No NHL picks for 2026-12-02"
   },
-  "bets": [
-    {
-      "game_date": "2026-12-01",
-      "game_time": "7:00 PM ET",
-      "game": "VAN @ WSH",
-      "home_team": "WSH",
-      "away_team": "VAN",
-      "bet_type": "Moneyline",
-      "pick": "VAN",
-      "confidence": 0.3115,
-      "edge": 0.0337,
-      "tier": "Strong",
-      "odds": "+260",
-      "line": null,
-      "notes": "Legacy"
-    },
-    {
-      "game_date": "2026-12-01",
-      "game_time": "9:40 PM ET",
-      "game": "DAL @ SEA",
-      "home_team": "SEA",
-      "away_team": "DAL",
-      "bet_type": "Moneyline",
-      "pick": "SEA",
-      "confidence": 0.4449,
-      "edge": 0.0316,
-      "tier": "Strong",
-      "odds": "+142",
-      "line": null,
-      "notes": "Legacy"
-    }
-  ]
+  "bets": []
 }
