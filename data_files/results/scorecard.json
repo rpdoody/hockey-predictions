@@ -1,23 +1,23 @@
 {
   "which": "last",
   "min_edge": 0.03,
-  "games_logged": 497,
-  "games_scored": 443,
-  "games_pending": 54,
+  "games_logged": 508,
+  "games_scored": 446,
+  "games_pending": 62,
   "overall": {
     "probabilities": {
-      "n": 442,
+      "n": 445,
       "p_raw": {
-        "brier": 0.2412,
-        "log_loss": 0.6752
+        "brier": 0.2413,
+        "log_loss": 0.6755
       },
       "p_used": {
-        "brier": 0.2372,
-        "log_loss": 0.667
+        "brier": 0.2374,
+        "log_loss": 0.6675
       },
       "p_market": {
-        "brier": 0.2346,
-        "log_loss": 0.6614
+        "brier": 0.2349,
+        "log_loss": 0.662
       }
     },
     "bets": {
@@ -34,18 +34,18 @@
   "by_segment": {
     "prior_only": {
       "probabilities": {
-        "n": 92,
+        "n": 93,
         "p_raw": {
-          "brier": 0.2412,
-          "log_loss": 0.6752
+          "brier": 0.2408,
+          "log_loss": 0.6744
         },
         "p_used": {
-          "brier": 0.2404,
-          "log_loss": 0.6735
+          "brier": 0.24,
+          "log_loss": 0.6728
         },
         "p_market": {
-          "brier": 0.2414,
-          "log_loss": 0.6758
+          "brier": 0.2411,
+          "log_loss": 0.6751
         }
       },
       "bets": {
@@ -88,18 +88,18 @@
     },
     "established": {
       "probabilities": {
-        "n": 105,
+        "n": 107,
         "p_raw": {
-          "brier": 0.2497,
-          "log_loss": 0.6928
+          "brier": 0.2504,
+          "log_loss": 0.6943
         },
         "p_used": {
-          "brier": 0.2469,
-          "log_loss": 0.6874
+          "brier": 0.2479,
+          "log_loss": 0.6894
         },
         "p_market": {
-          "brier": 0.2451,
-          "log_loss": 0.6841
+          "brier": 0.2463,
+          "log_loss": 0.6865
         }
       },
       "bets": {
@@ -114,5 +114,5 @@
       }
     }
   },
-  "generated_at": "2026-12-02T10:40:45+00:00"
+  "generated_at": "2026-12-03T10:11:02+00:00"
 }
