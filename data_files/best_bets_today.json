@@ -1,25 +1,10 @@
 {
   "meta": {
     "sport": "NHL",
-    "generated_at": "2026-12-03T11:38:43.122895+00:00",
+    "generated_at": "2026-12-04T07:01:50.480141+00:00",
     "model_version": "1.0.0",
-    "season": "2026"
+    "season": "2026",
+    "notes": "No NHL picks for 2026-12-04"
   },
-  "bets": [
-    {
-      "game_date": "2026-12-03",
-      "game_time": "10:00 PM ET",
-      "game": "DAL @ SEA",
-      "home_team": "SEA",
-      "away_team": "DAL",
-      "bet_type": "Moneyline",
-      "pick": "SEA",
-      "confidence": 0.4257,
-      "edge": 0.0411,
-      "tier": "Strong",
-      "odds": "+160",
-      "line": null,
-      "notes": "Legacy"
-    }
-  ]
+  "bets": []
 }
