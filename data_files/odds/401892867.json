@@ -1,0 +1,20 @@
+{
+  "game_id": "401892867",
+  "home_team": "VGK",
+  "away_team": "WPG",
+  "start_time": "2026-12-06T00:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-04T17:03:59+00:00",
+      "provider": "DraftKings",
+      "home_ml": -175,
+      "away_ml": 145,
+      "total": 6.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "home_pl_odds": 145,
+      "away_pl_odds": -175,
+      "home_pl_line": -1.5
+    }
+  ]
+}
