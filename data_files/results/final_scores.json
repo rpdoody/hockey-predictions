@@ -2293,5 +2293,25 @@
     "away_goals": 1,
     "home_goals": 6,
     "period_type": "REG"
+  },
+  "2026-12-04|ANA|SEA": {
+    "away_goals": 4,
+    "home_goals": 7,
+    "period_type": "REG"
+  },
+  "2026-12-04|NYI|SJS": {
+    "away_goals": 3,
+    "home_goals": 2,
+    "period_type": "REG"
+  },
+  "2026-12-04|STL|CHI": {
+    "away_goals": 0,
+    "home_goals": 3,
+    "period_type": "REG"
+  },
+  "2026-12-04|VAN|BUF": {
+    "away_goals": 6,
+    "home_goals": 4,
+    "period_type": "REG"
   }
 }
