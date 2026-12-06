@@ -1,0 +1,20 @@
+{
+  "game_id": "401892880",
+  "home_team": "VAN",
+  "away_team": "WSH",
+  "start_time": "2026-12-08T02:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-06T23:03:58+00:00",
+      "provider": "DraftKings",
+      "home_ml": 230,
+      "away_ml": -285,
+      "total": 6.5,
+      "over_odds": -122,
+      "under_odds": 102,
+      "home_pl_odds": -115,
+      "away_pl_odds": -105,
+      "home_pl_line": 1.5
+    }
+  ]
+}
