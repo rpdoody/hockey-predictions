@@ -1,7 +1,7 @@
 {
   "meta": {
     "sport": "NHL",
-    "generated_at": "2026-12-06T07:01:56.048201+00:00",
+    "generated_at": "2026-12-06T11:33:44.854321+00:00",
     "model_version": "1.0.0",
     "season": "2026"
   },
@@ -14,10 +14,10 @@
       "away_team": "BUF",
       "bet_type": "Moneyline",
       "pick": "SEA",
-      "confidence": 0.4666,
-      "edge": 0.0318,
+      "confidence": 0.4614,
+      "edge": 0.0376,
       "tier": "Strong",
-      "odds": "+130",
+      "odds": "+136",
       "line": null,
       "notes": "Legacy"
     }
