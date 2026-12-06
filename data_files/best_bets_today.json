@@ -1,23 +1,23 @@
 {
   "meta": {
     "sport": "NHL",
-    "generated_at": "2026-12-05T11:33:56.894879+00:00",
+    "generated_at": "2026-12-06T07:01:56.048201+00:00",
     "model_version": "1.0.0",
     "season": "2026"
   },
   "bets": [
     {
-      "game_date": "2026-12-05",
-      "game_time": "10:00 PM ET",
-      "game": "DAL @ VAN",
-      "home_team": "VAN",
-      "away_team": "DAL",
+      "game_date": "2026-12-06",
+      "game_time": "8:00 PM ET",
+      "game": "BUF @ SEA",
+      "home_team": "SEA",
+      "away_team": "BUF",
       "bet_type": "Moneyline",
-      "pick": "VAN",
-      "confidence": 0.3198,
-      "edge": 0.0495,
+      "pick": "SEA",
+      "confidence": 0.4666,
+      "edge": 0.0318,
       "tier": "Strong",
-      "odds": "+270",
+      "odds": "+130",
       "line": null,
       "notes": "Legacy"
     }
