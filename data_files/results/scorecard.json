@@ -1,33 +1,33 @@
 {
   "which": "last",
   "min_edge": 0.03,
-  "games_logged": 529,
-  "games_scored": 474,
-  "games_pending": 55,
+  "games_logged": 534,
+  "games_scored": 480,
+  "games_pending": 54,
   "overall": {
     "probabilities": {
-      "n": 473,
+      "n": 479,
       "p_raw": {
-        "brier": 0.2398,
-        "log_loss": 0.6725
+        "brier": 0.2394,
+        "log_loss": 0.6717
       },
       "p_used": {
-        "brier": 0.2357,
-        "log_loss": 0.664
+        "brier": 0.2354,
+        "log_loss": 0.6634
       },
       "p_market": {
-        "brier": 0.233,
-        "log_loss": 0.6582
+        "brier": 0.2328,
+        "log_loss": 0.6578
       }
     },
     "bets": {
-      "n": 36,
-      "wins": 13,
-      "hit_rate": 0.3611,
-      "units": -4.48,
-      "roi": -0.1244,
-      "avg_edge": 0.0384,
-      "clv_n": 36,
+      "n": 37,
+      "wins": 14,
+      "hit_rate": 0.3784,
+      "units": -3.12,
+      "roi": -0.0842,
+      "avg_edge": 0.0383,
+      "clv_n": 37,
       "avg_clv": -0.0054
     }
   },
@@ -88,31 +88,31 @@
     },
     "established": {
       "probabilities": {
-        "n": 133,
+        "n": 139,
         "p_raw": {
-          "brier": 0.244,
-          "log_loss": 0.6814
+          "brier": 0.2423,
+          "log_loss": 0.678
         },
         "p_used": {
-          "brier": 0.2404,
-          "log_loss": 0.6743
+          "brier": 0.2392,
+          "log_loss": 0.6717
         },
         "p_market": {
-          "brier": 0.238,
-          "log_loss": 0.6694
+          "brier": 0.2373,
+          "log_loss": 0.6677
         }
       },
       "bets": {
-        "n": 6,
-        "wins": 3,
-        "hit_rate": 0.5,
-        "units": 1.73,
-        "roi": 0.2889,
+        "n": 7,
+        "wins": 4,
+        "hit_rate": 0.5714,
+        "units": 3.09,
+        "roi": 0.4419,
         "avg_edge": 0.0378,
-        "clv_n": 6,
-        "avg_clv": -0.0095
+        "clv_n": 7,
+        "avg_clv": -0.0091
       }
     }
   },
-  "generated_at": "2026-12-06T10:34:23+00:00"
+  "generated_at": "2026-12-07T10:34:33+00:00"
 }

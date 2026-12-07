@@ -2373,5 +2373,35 @@
     "away_goals": 2,
     "home_goals": 3,
     "period_type": "REG"
+  },
+  "2026-12-06|ANA|WPG": {
+    "away_goals": 3,
+    "home_goals": 4,
+    "period_type": "REG"
+  },
+  "2026-12-06|CHI|EDM": {
+    "away_goals": 4,
+    "home_goals": 2,
+    "period_type": "REG"
+  },
+  "2026-12-06|MTL|OTT": {
+    "away_goals": 2,
+    "home_goals": 1,
+    "period_type": "REG"
+  },
+  "2026-12-06|PIT|SJS": {
+    "away_goals": 2,
+    "home_goals": 3,
+    "period_type": "OT"
+  },
+  "2026-12-06|SEA|BUF": {
+    "away_goals": 3,
+    "home_goals": 5,
+    "period_type": "REG"
+  },
+  "2026-12-06|STL|NSH": {
+    "away_goals": 4,
+    "home_goals": 5,
+    "period_type": "OT"
   }
 }
