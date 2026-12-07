@@ -1,0 +1,20 @@
+{
+  "game_id": "401892889",
+  "home_team": "MIN",
+  "away_team": "EDM",
+  "start_time": "2026-12-09T01:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-07T23:04:08+00:00",
+      "provider": "Draft Kings",
+      "home_ml": -162,
+      "away_ml": 136,
+      "total": 5.5,
+      "over_odds": -135,
+      "under_odds": 114,
+      "home_pl_odds": 160,
+      "away_pl_odds": -192,
+      "home_pl_line": -1.5
+    }
+  ]
+}

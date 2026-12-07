@@ -1,0 +1,20 @@
+{
+  "game_id": "401892885",
+  "home_team": "CAR",
+  "away_team": "NYR",
+  "start_time": "2026-12-09T00:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-07T23:04:08+00:00",
+      "provider": "Draft Kings",
+      "home_ml": -325,
+      "away_ml": 260,
+      "total": 6.5,
+      "over_odds": 114,
+      "under_odds": -135,
+      "home_pl_odds": -125,
+      "away_pl_odds": 105,
+      "home_pl_line": -1.5
+    }
+  ]
+}

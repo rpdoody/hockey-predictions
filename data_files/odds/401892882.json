@@ -1,0 +1,20 @@
+{
+  "game_id": "401892882",
+  "home_team": "OTT",
+  "away_team": "ANA",
+  "start_time": "2026-12-09T00:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-07T23:04:08+00:00",
+      "provider": "Draft Kings",
+      "home_ml": -192,
+      "away_ml": 160,
+      "total": 6.5,
+      "over_odds": -105,
+      "under_odds": -115,
+      "home_pl_odds": 124,
+      "away_pl_odds": -148,
+      "home_pl_line": -1.5
+    }
+  ]
+}
