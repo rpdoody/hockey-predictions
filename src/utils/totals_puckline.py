@@ -15,6 +15,7 @@ from src.utils.performance import (
 
 MAX_GOALS = 14
 OT_SHARE = 0.6
+EN_SHARE = 0.0
 MIN_EDGE = 0.03
 ALL_GAMES = 'All games'
 
@@ -26,8 +27,13 @@ def _pmf(rate: float) -> list:
     return values
 
 
-def model_distribution(home_xg: float, away_xg: float, ot_share: float = OT_SHARE) -> dict:
-    '''Settled total-goal and home-margin probabilities for one game.'''
+def model_distribution(home_xg: float, away_xg: float, ot_share: float = OT_SHARE, en_share: float = EN_SHARE) -> dict:
+    '''Settled total-goal and home-margin probabilities for one game.
+
+    en_share moves that share of regulation one-goal margins to two goals, a rough
+    stand-in for empty-net goals. The totals distribution is not changed. 0.0 keeps
+    the plain Poisson result.
+    '''
     home_pmf, away_pmf = _pmf(home_xg), _pmf(away_xg)
     home_takes_tie = home_xg / (home_xg + away_xg)
     totals, margins = defaultdict(float), defaultdict(float)
@@ -40,7 +46,12 @@ def model_distribution(home_xg: float, away_xg: float, ot_share: float = OT_SHAR
             margins[-1] += p * (1 - home_takes_tie)
         else:
             totals[h + a] += p
-            margins[h - a] += p
+            lead = h - a
+            if en_share and abs(lead) == 1:
+                margins[lead] += p * (1 - en_share)
+                margins[2 * lead] += p * en_share
+            else:
+                margins[lead] += p
     norm = sum(totals.values())
     return {
         'totals': {k: v / norm for k, v in totals.items()},
@@ -158,6 +169,7 @@ def _grade(base, market, line, source, labels, odds, probs, winner, min_edge, st
 def grade_games(
     entries: List[dict], scores: dict, get_history: Callable,
     min_edge: float = MIN_EDGE, ot_share: float = OT_SHARE, stake: float = STAKE,
+    en_share: float = EN_SHARE,
 ) -> List[dict]:
     '''One row per game and market (total, puck line) with model, market and result.'''
     rows = []
@@ -170,7 +182,7 @@ def grade_games(
             if snap is None:
                 continue
             score = scores.get('{}|{}|{}'.format(game_date, home, away))
-            dist = model_distribution(home_xg, away_xg, ot_share)
+            dist = model_distribution(home_xg, away_xg, ot_share, en_share)
             base = {
                 'date': game_date, 'game': '{} @ {}'.format(away, home),
                 'stage': _stage(entry), 'has_score': score is not None,

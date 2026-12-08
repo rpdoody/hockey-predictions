@@ -71,7 +71,7 @@ def total_bias(entries: List[dict], scores: dict, rows: Optional[List[dict]] = N
 
 
 def tune_goal_scale(entries: List[dict], scores: dict, get_history: Callable, market: str,
-                    scales=(0.90, 0.95, 1.0, 1.05, 1.10)) -> List[dict]:
+                    scales=(0.90, 0.95, 1.0, 1.05, 1.10, 1.20, 1.30)) -> List[dict]:
     '''Log loss when both teams' expected goals are multiplied by a scale.'''
     results = []
     for s in scales:
@@ -81,5 +81,16 @@ def tune_goal_scale(entries: List[dict], scores: dict, get_history: Callable, ma
                   for e in entries]
         items = _decided(grade_games(scaled, scores, get_history), market)
         results.append({'scale': s, 'n': len(items),
+                        'log_loss': _log_loss([(r['model_p'], r['outcome']) for r in items])})
+    return results
+
+
+def tune_empty_net(entries: List[dict], scores: dict, get_history: Callable, market: str,
+                   shares=(0.0, 0.2, 0.3, 0.4)) -> List[dict]:
+    '''Log loss when that share of one-goal regulation margins is moved to two goals.'''
+    results = []
+    for s in shares:
+        items = _decided(grade_games(entries, scores, get_history, en_share=s), market)
+        results.append({'share': s, 'n': len(items),
                         'log_loss': _log_loss([(r['model_p'], r['outcome']) for r in items])})
     return results
