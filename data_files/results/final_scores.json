@@ -2403,5 +2403,25 @@
     "away_goals": 4,
     "home_goals": 5,
     "period_type": "OT"
+  },
+  "2026-12-07|NYI|COL": {
+    "away_goals": 2,
+    "home_goals": 1,
+    "period_type": "SO"
+  },
+  "2026-12-07|NYR|NJD": {
+    "away_goals": 9,
+    "home_goals": 2,
+    "period_type": "REG"
+  },
+  "2026-12-07|TBL|CBJ": {
+    "away_goals": 3,
+    "home_goals": 2,
+    "period_type": "SO"
+  },
+  "2026-12-07|VAN|WSH": {
+    "away_goals": 4,
+    "home_goals": 2,
+    "period_type": "REG"
   }
 }
