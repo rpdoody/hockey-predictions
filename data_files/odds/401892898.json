@@ -1,0 +1,20 @@
+{
+  "game_id": "401892898",
+  "home_team": "FLA",
+  "away_team": "PIT",
+  "start_time": "2026-12-11T00:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-09T17:04:46+00:00",
+      "provider": "Draft Kings",
+      "home_ml": -180,
+      "away_ml": 150,
+      "total": 6.5,
+      "over_odds": -112,
+      "under_odds": -108,
+      "home_pl_odds": 130,
+      "away_pl_odds": -155,
+      "home_pl_line": -1.5
+    }
+  ]
+}
