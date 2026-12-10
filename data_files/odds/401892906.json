@@ -1,0 +1,20 @@
+{
+  "game_id": "401892906",
+  "home_team": "PHI",
+  "away_team": "CGY",
+  "start_time": "2026-12-12T00:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-10T17:05:09+00:00",
+      "provider": "DraftKings",
+      "home_ml": -192,
+      "away_ml": 160,
+      "total": 5.5,
+      "over_odds": -130,
+      "under_odds": 110,
+      "home_pl_odds": 124,
+      "away_pl_odds": -148,
+      "home_pl_line": -1.5
+    }
+  ]
+}
