@@ -17,6 +17,8 @@ from src.utils.shots_edges import build_edges, latest_lines, read_snapshot_rows
 from src.utils.shots_projector import build_context, candidates_by_team, project_event_players
 from footer import add_betting_oracle_footer
 
+SCORECARD_PATH = Path(__file__).parent.parent / 'data_files' / 'props' / 'shots_scorecard.json'
+
 
 st.title("🎯 Shots on Goal Edge Finder")
 st.warning(
@@ -145,5 +147,68 @@ def render():
         )
 
 
+def fmt(value, spec):
+    return 'n/a' if value is None else format(value, spec)
+
+
+def render_scorecard():
+    st.divider()
+    st.subheader("Results scorecard: is the model beating the lines?")
+    if not SCORECARD_PATH.exists():
+        st.info("No scorecard yet. The 'Score shots props' GitHub workflow grades saved lines once the games are final.")
+        return
+    card = json.loads(SCORECARD_PATH.read_text())
+    if not card.get('lines_scored'):
+        st.info("No saved lines have been graded yet. Lines are graded the morning after the game.")
+        return
+    st.caption("Last updated {}. Each line is graded with the last snapshot saved before the game started and a "
+               "projection built only from earlier games.".format(card.get('generated_at', 'unknown')))
+
+    blend = card.get('blend')
+    if blend:
+        st.write(
+            "Best weight on the model: {:.0%} (the rest on the market). Log loss at that weight {:.4f}, "
+            "model alone {:.4f}, market alone {:.4f}, over {} lines.".format(
+                blend['best_weight'], blend['log_loss_best'], blend['log_loss_model'],
+                blend['log_loss_market'], blend['n']))
+    else:
+        st.caption("Needs at least 30 graded lines before a blend weight means anything.")
+
+    st.dataframe(pd.DataFrame([{
+        'Segment': s['segment'], 'Lines': s['lines'],
+        'Log loss: model': fmt(s['log_loss_model'], '.4f'), 'Log loss: market': fmt(s['log_loss_market'], '.4f'),
+        'Model mean shots': fmt(s['model_mean'], '.2f'), 'Actual mean shots': fmt(s['actual_mean'], '.2f'),
+        'Bets': s['bets'], 'Record': '{}-{}'.format(s['wins'], s['losses']),
+        'Profit (units)': fmt(s['profit'], '+.2f'), 'ROI': fmt(s['roi'], '+.1%'),
+        'Avg closing-line value': fmt(s['avg_clv'], '+.1%'), 'Bets with a closing line': s['clv_bets'],
+    } for s in card['segments']]), width='stretch', hide_index=True)
+
+    if card.get('calibration'):
+        st.markdown("**Calibration (model probability of the over)**")
+        st.dataframe(
+            pd.DataFrame(card['calibration']).rename(columns={
+                'bin': 'Bin', 'n': 'Lines', 'model_p': 'Model', 'market_p': 'Market', 'actual': 'Actual'}),
+            width='stretch', hide_index=True,
+            column_config={c: st.column_config.NumberColumn(c, format='%.3f') for c in ('Model', 'Market', 'Actual')})
+
+    if card.get('recent_bets'):
+        with st.expander("Latest simulated bets ({})".format(len(card['recent_bets']))):
+            st.dataframe(pd.DataFrame([{
+                'Game start': b['commence_time'], 'Game': b['game'], 'Player': b['player'], 'Book': b['book'],
+                'Line': b['line'], 'Side': b['side'], 'Price': b['price'], 'Edge': fmt(b['edge'], '+.1%'),
+                'Model mean': round(b['model_mean'], 2), 'Shots': b['actual'], 'Result': b['result'].title(),
+                'Profit': fmt(b['profit'], '+.2f'),
+            } for b in card['recent_bets']]), width='stretch', hide_index=True)
+
+    st.caption(
+        "Simulated bets are 1-unit flat stakes on the best side whenever the model's edge over the line with the margin "
+        "removed is at least {:.0%}. Whole-number lines are skipped because they can push. Closing-line value is how far "
+        "the same line's no-margin probability moved toward the bet by the 'close' snapshot, and only counts bets that "
+        "have one. Two books on the same player are counted separately, so lines are not independent. Judge log loss, "
+        "the blend weight and calibration first, and ROI only after several hundred bets.".format(card.get('min_edge', 0.03))
+    )
+
+
 render()
+render_scorecard()
 add_betting_oracle_footer()
