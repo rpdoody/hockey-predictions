@@ -1,0 +1,20 @@
+{
+  "game_id": "401892919",
+  "home_team": "COL",
+  "away_team": "WSH",
+  "start_time": "2026-12-13T02:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-11T17:04:43+00:00",
+      "provider": "Draft Kings",
+      "home_ml": -162,
+      "away_ml": 136,
+      "total": 6.5,
+      "over_odds": -125,
+      "under_odds": 105,
+      "home_pl_odds": 154,
+      "away_pl_odds": -185,
+      "home_pl_line": -1.5
+    }
+  ]
+}

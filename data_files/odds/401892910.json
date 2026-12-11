@@ -1,0 +1,20 @@
+{
+  "game_id": "401892910",
+  "home_team": "CBJ",
+  "away_team": "MTL",
+  "start_time": "2026-12-12T18:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-11T17:04:43+00:00",
+      "provider": "Draft Kings",
+      "home_ml": 100,
+      "away_ml": -120,
+      "total": 5.5,
+      "over_odds": -130,
+      "under_odds": 110,
+      "home_pl_odds": -245,
+      "away_pl_odds": 200,
+      "home_pl_line": 1.5
+    }
+  ]
+}

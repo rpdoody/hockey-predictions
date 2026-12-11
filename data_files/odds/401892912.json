@@ -1,0 +1,20 @@
+{
+  "game_id": "401892912",
+  "home_team": "MIN",
+  "away_team": "WPG",
+  "start_time": "2026-12-12T20:30Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-11T17:04:43+00:00",
+      "provider": "Draft Kings",
+      "home_ml": -192,
+      "away_ml": 160,
+      "total": 6.5,
+      "over_odds": 105,
+      "under_odds": -125,
+      "home_pl_odds": 130,
+      "away_pl_odds": -155,
+      "home_pl_line": -1.5
+    }
+  ]
+}
