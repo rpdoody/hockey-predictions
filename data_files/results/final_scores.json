@@ -2488,5 +2488,60 @@
     "away_goals": 1,
     "home_goals": 7,
     "period_type": "REG"
+  },
+  "2026-12-10|BUF|EDM": {
+    "away_goals": 3,
+    "home_goals": 1,
+    "period_type": "REG"
+  },
+  "2026-12-10|CBJ|MIN": {
+    "away_goals": 4,
+    "home_goals": 7,
+    "period_type": "REG"
+  },
+  "2026-12-10|FLA|PIT": {
+    "away_goals": 0,
+    "home_goals": 2,
+    "period_type": "REG"
+  },
+  "2026-12-10|MTL|ANA": {
+    "away_goals": 4,
+    "home_goals": 3,
+    "period_type": "OT"
+  },
+  "2026-12-10|NYI|CGY": {
+    "away_goals": 3,
+    "home_goals": 2,
+    "period_type": "REG"
+  },
+  "2026-12-10|OTT|VGK": {
+    "away_goals": 2,
+    "home_goals": 5,
+    "period_type": "REG"
+  },
+  "2026-12-10|SEA|WSH": {
+    "away_goals": 6,
+    "home_goals": 3,
+    "period_type": "REG"
+  },
+  "2026-12-10|TBL|BOS": {
+    "away_goals": 5,
+    "home_goals": 1,
+    "period_type": "REG"
+  },
+  "2026-12-10|UTA|STL": {
+    "away_goals": 1,
+    "home_goals": 3,
+    "period_type": "REG"
+  },
+  "2026-12-10|VAN|NSH": {
+    "away_goals": 5,
+    "home_goals": 1,
+    "period_type": "REG"
+  },
+  "2026-12-10|WPG|CHI": {
+    "away_goals": 2,
+    "home_goals": 5,
+    "period_type": "REG"
   }
 }
