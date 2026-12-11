@@ -1,0 +1,43 @@
+name: Score shots props
+
+on:
+  schedule:
+    # Daily at 5:23 AM EST (6:23 AM EDT), after the previous night's games have final shot counts.
+    - cron: '23 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-data-writes
+  cancel-in-progress: false
+
+jobs:
+  score-shots-props:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Score saved shots lines
+        run: python scripts/score_shots.py
+      - name: Commit and push changes
+        if: always()
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data_files/props/shots_results.json data_files/props/shots_scorecard.json
+          if git diff --staged --quiet; then
+            echo "No scorecard changes to commit"
+            exit 0
+          fi
+          git commit -m "Auto-update shots scorecard [skip ci]"
+          git pull --rebase origin main
+          git push
