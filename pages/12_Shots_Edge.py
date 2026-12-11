@@ -191,6 +191,24 @@ def render_scorecard():
             width='stretch', hide_index=True,
             column_config={c: st.column_config.NumberColumn(c, format='%.3f') for c in ('Model', 'Market', 'Actual')})
 
+    walk = card.get('walk_forward')
+    if walk:
+        st.markdown("**Bias check: shrinking the projections**")
+        st.write(
+            "Each line scored with a scale fitted only on earlier games (latest scale {:.2f}), over {} lines. "
+            "Log loss: scaled model {:.4f}, raw model {:.4f}, market {:.4f}. Best weight on the scaled model "
+            "{:.0%}, giving {:.4f}.".format(
+                walk['latest_scale'], walk['n'], walk['log_loss_scaled'], walk['log_loss_raw'],
+                walk['log_loss_market'], walk['best_weight'], walk['log_loss_best']))
+    sweep = card.get('scale_sweep')
+    if sweep:
+        with st.expander("Log loss by projection scale (fitted on these same lines, so optimistic)"):
+            st.caption("Actual shots / projected shots over {} lines: {:.3f}.".format(sweep['n'], sweep['mean_ratio']))
+            st.dataframe(pd.DataFrame([{
+                'Scale': r['scale'], 'Log loss: model': fmt(r['log_loss_model'], '.4f'),
+                'Best weight on model': fmt(r['best_weight'], '.0%'), 'Log loss at best weight': fmt(r['log_loss_best'], '.4f'),
+            } for r in sweep['results']]), width='stretch', hide_index=True)
+
     if card.get('recent_bets'):
         with st.expander("Latest simulated bets ({})".format(len(card['recent_bets']))):
             st.dataframe(pd.DataFrame([{

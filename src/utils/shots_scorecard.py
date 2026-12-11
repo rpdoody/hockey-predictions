@@ -8,12 +8,14 @@ import math
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
 
-from src.utils.shots_model import devig_two_way
+from src.utils.shots_model import devig_two_way, prob_over
+from src.utils.shots_projector import DEFAULT_DISPERSION
 
 MIN_EDGE = 0.03
 BIG_EDGE = 0.10
 EARLY_GAMES = 10
 MIN_SAMPLE = 30
+SCALES = [round(0.70 + 0.05 * k, 2) for k in range(9)]
 
 
 def _ts(value) -> Optional[datetime]:
@@ -106,6 +108,50 @@ def blend_weight(rows: List[dict], step: float = 0.1) -> Optional[dict]:
             'log_loss_model': results[-1][1], 'log_loss_market': results[0][1]}
 
 
+def _rescaled(rows: List[dict], scale: float, dispersion: float) -> List[dict]:
+    """Copies of the rows with the model's mean multiplied by `scale` and the over probability recomputed."""
+    return [dict(r, model_p_over=prob_over(r['model_mean'] * scale, dispersion, float(r['line']))) for r in rows]
+
+
+def scale_sweep(rows: List[dict], dispersion: float = DEFAULT_DISPERSION) -> Optional[dict]:
+    """Log loss if every projection were multiplied by each scale. Fitted on the lines it scores, so optimistic."""
+    if len(rows) < MIN_SAMPLE:
+        return None
+    results = []
+    for scale in SCALES:
+        scaled = _rescaled(rows, scale, dispersion)
+        blend = blend_weight(scaled)
+        results.append({
+            'scale': scale, 'log_loss_model': _log_loss([(r['model_p_over'], r['outcome']) for r in scaled]),
+            'best_weight': blend['best_weight'], 'log_loss_best': blend['log_loss_best'],
+        })
+    return {'n': len(rows), 'results': results,
+            'mean_ratio': sum(r['actual'] for r in rows) / sum(r['model_mean'] for r in rows)}
+
+
+def walk_forward_scale(rows: List[dict], dispersion: float = DEFAULT_DISPERSION) -> Optional[dict]:
+    """Score each line with a scale fitted only on lines from earlier games (actual shots / projected shots)."""
+    ordered = sorted(rows, key=lambda r: r['commence_time'])
+    scored, scales = [], []
+    for row in ordered:
+        past = [r for r in ordered if r['commence_time'] < row['commence_time']]
+        if len(past) < MIN_SAMPLE:
+            continue
+        scale = sum(r['actual'] for r in past) / sum(r['model_mean'] for r in past)
+        scored.append(dict(row, model_p_over=prob_over(row['model_mean'] * scale, dispersion, float(row['line']))))
+        scales.append(scale)
+    if len(scored) < MIN_SAMPLE:
+        return None
+    blend = blend_weight(scored)
+    return {
+        'n': len(scored), 'latest_scale': scales[-1],
+        'log_loss_scaled': _log_loss([(r['model_p_over'], r['outcome']) for r in scored]),
+        'log_loss_raw': _log_loss([(prob_over(r['model_mean'], dispersion, float(r['line'])), r['outcome']) for r in scored]),
+        'log_loss_market': _log_loss([(r['market_p_over'], r['outcome']) for r in scored]),
+        'best_weight': blend['best_weight'], 'log_loss_best': blend['log_loss_best'],
+    }
+
+
 def calibration(rows: List[dict], bins: int = 5) -> List[dict]:
     items = sorted(rows, key=lambda r: r['model_p_over'])
     if not items:
@@ -153,6 +199,7 @@ def build_scorecard(graded: List[dict], generated_at: str, recent: int = 40) -> 
     return {
         'generated_at': generated_at, 'lines_scored': len(graded), 'min_edge': MIN_EDGE,
         'segments': segments, 'blend': blend_weight(graded), 'calibration': calibration(graded),
+        'scale_sweep': scale_sweep(graded), 'walk_forward': walk_forward_scale(graded),
         'recent_bets': [{
             'commence_time': r['commence_time'], 'game': r['game'], 'player': r['player'], 'book': r['book'],
             'line': r['line'], 'side': r['best_side'], 'price': r['best_price'], 'edge': r['best_edge'],
