@@ -1,25 +1,10 @@
 {
   "meta": {
     "sport": "NHL",
-    "generated_at": "2026-12-10T11:35:27.909171+00:00",
+    "generated_at": "2026-12-11T07:03:11.980228+00:00",
     "model_version": "1.0.0",
-    "season": "2026"
+    "season": "2026",
+    "notes": "No NHL picks for 2026-12-11"
   },
-  "bets": [
-    {
-      "game_date": "2026-12-10",
-      "game_time": "9:30 PM ET",
-      "game": "WSH @ SEA",
-      "home_team": "SEA",
-      "away_team": "WSH",
-      "bet_type": "Moneyline",
-      "pick": "SEA",
-      "confidence": 0.4442,
-      "edge": 0.0442,
-      "tier": "Strong",
-      "odds": "+150",
-      "line": null,
-      "notes": "Legacy"
-    }
-  ]
+  "bets": []
 }
