@@ -1,0 +1,20 @@
+{
+  "game_id": "401892923",
+  "home_team": "NYR",
+  "away_team": "CBJ",
+  "start_time": "2026-12-13T23:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-12T17:04:21+00:00",
+      "provider": "Draft Kings",
+      "home_ml": -148,
+      "away_ml": 124,
+      "total": 6.5,
+      "over_odds": 120,
+      "under_odds": -142,
+      "home_pl_odds": 170,
+      "away_pl_odds": -205,
+      "home_pl_line": -1.5
+    }
+  ]
+}
