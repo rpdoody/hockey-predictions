@@ -1,10 +1,25 @@
 {
   "meta": {
     "sport": "NHL",
-    "generated_at": "2026-12-12T11:34:28.999649+00:00",
+    "generated_at": "2026-12-13T11:34:28.725031+00:00",
     "model_version": "1.0.0",
-    "season": "2026",
-    "notes": "No NHL picks for 2026-12-12"
+    "season": "2026"
   },
-  "bets": []
+  "bets": [
+    {
+      "game_date": "2026-12-13",
+      "game_time": "1:00 PM ET",
+      "game": "BOS @ CAR",
+      "home_team": "CAR",
+      "away_team": "BOS",
+      "bet_type": "Moneyline",
+      "pick": "BOS",
+      "confidence": 0.2932,
+      "edge": 0.0493,
+      "tier": "Strong",
+      "odds": "+310",
+      "line": null,
+      "notes": "Legacy"
+    }
+  ]
 }
