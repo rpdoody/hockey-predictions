@@ -2628,5 +2628,25 @@
     "away_goals": 3,
     "home_goals": 4,
     "period_type": "OT"
+  },
+  "2026-12-13|CAR|BOS": {
+    "away_goals": 1,
+    "home_goals": 4,
+    "period_type": "REG"
+  },
+  "2026-12-13|NYR|CBJ": {
+    "away_goals": 1,
+    "home_goals": 2,
+    "period_type": "REG"
+  },
+  "2026-12-13|STL|TBL": {
+    "away_goals": 7,
+    "home_goals": 2,
+    "period_type": "REG"
+  },
+  "2026-12-13|TOR|ANA": {
+    "away_goals": 4,
+    "home_goals": 3,
+    "period_type": "REG"
   }
 }
