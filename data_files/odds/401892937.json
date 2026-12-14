@@ -1,0 +1,20 @@
+{
+  "game_id": "401892937",
+  "home_team": "STL",
+  "away_team": "WPG",
+  "start_time": "2026-12-16T01:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-14T23:04:25+00:00",
+      "provider": "DraftKings",
+      "home_ml": -130,
+      "away_ml": 110,
+      "total": 6.5,
+      "over_odds": 100,
+      "under_odds": -120,
+      "home_pl_odds": 195,
+      "away_pl_odds": -238,
+      "home_pl_line": -1.5
+    }
+  ]
+}
