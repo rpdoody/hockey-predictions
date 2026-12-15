@@ -1,0 +1,20 @@
+{
+  "game_id": "401892943",
+  "home_team": "COL",
+  "away_team": "NYI",
+  "start_time": "2026-12-17T02:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-15T17:03:38+00:00",
+      "provider": "DraftKings",
+      "home_ml": -238,
+      "away_ml": 195,
+      "total": 6.5,
+      "over_odds": -108,
+      "under_odds": -112,
+      "home_pl_odds": -108,
+      "away_pl_odds": -112,
+      "home_pl_line": -1.5
+    }
+  ]
+}

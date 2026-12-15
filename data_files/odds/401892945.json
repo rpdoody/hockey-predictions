@@ -1,0 +1,20 @@
+{
+  "game_id": "401892945",
+  "home_team": "VGK",
+  "away_team": "SJS",
+  "start_time": "2026-12-17T03:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-15T17:03:38+00:00",
+      "provider": "DraftKings",
+      "home_ml": -245,
+      "away_ml": 200,
+      "total": 6.5,
+      "over_odds": -118,
+      "under_odds": -102,
+      "home_pl_odds": 102,
+      "away_pl_odds": -122,
+      "home_pl_line": -1.5
+    }
+  ]
+}
