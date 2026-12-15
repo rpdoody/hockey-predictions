@@ -1,211 +1,211 @@
 {
- "generated_at": "2026-12-14T10:33:40Z",
- "lines_scored": 1590,
+ "generated_at": "2026-12-15T10:33:37Z",
+ "lines_scored": 1857,
  "min_edge": 0.03,
  "segments": [
   {
    "segment": "All lines",
-   "lines": 1590,
-   "log_loss_model": 0.6819542324789443,
-   "log_loss_market": 0.6807004577298508,
-   "model_mean": 2.716113314621335,
-   "actual_mean": 2.6320754716981134,
-   "bets": 926,
-   "wins": 494,
-   "losses": 432,
-   "profit": -20.159898497571614,
-   "roi": -0.021770948701481226,
+   "lines": 1857,
+   "log_loss_model": 0.679607263319105,
+   "log_loss_market": 0.6796688127158883,
+   "model_mean": 2.722672906903182,
+   "actual_mean": 2.650511577813678,
+   "bets": 1084,
+   "wins": 582,
+   "losses": 502,
+   "profit": -16.001195932071052,
+   "roi": -0.014761250859844144,
    "avg_clv": null,
    "clv_bets": 0
   },
   {
    "segment": "draftkings",
-   "lines": 896,
-   "log_loss_model": 0.6794688208658661,
-   "log_loss_market": 0.677960345186204,
-   "model_mean": 2.6819496673107595,
-   "actual_mean": 2.6060267857142856,
-   "bets": 535,
-   "wins": 290,
-   "losses": 245,
-   "profit": -14.378120729729853,
-   "roi": -0.02687499201818664,
+   "lines": 1048,
+   "log_loss_model": 0.6762664944521457,
+   "log_loss_market": 0.6769855900216531,
+   "model_mean": 2.6846456055061387,
+   "actual_mean": 2.6240458015267176,
+   "bets": 627,
+   "wins": 344,
+   "losses": 283,
+   "profit": -8.923675644625243,
+   "roi": -0.014232337551236433,
    "avg_clv": null,
    "clv_bets": 0
   },
   {
    "segment": "fanduel",
-   "lines": 694,
-   "log_loss_model": 0.6851630636105296,
-   "log_loss_market": 0.6842381246449929,
-   "model_mean": 2.760220847748534,
-   "actual_mean": 2.6657060518731988,
-   "bets": 391,
-   "wins": 204,
-   "losses": 187,
-   "profit": -5.7817777678417634,
-   "roi": -0.014787155416475099,
+   "lines": 809,
+   "log_loss_model": 0.6839349836807596,
+   "log_loss_market": 0.6831447303717116,
+   "model_mean": 2.7719344790466938,
+   "actual_mean": 2.684796044499382,
+   "bets": 457,
+   "wins": 238,
+   "losses": 219,
+   "profit": -7.077520287445807,
+   "roi": -0.01548691528981577,
    "avg_clv": null,
    "clv_bets": 0
   },
   {
    "segment": "Under 10 games played",
-   "lines": 185,
-   "log_loss_model": 0.6881847741808107,
-   "log_loss_market": 0.6825038155705604,
-   "model_mean": 2.672079521755597,
-   "actual_mean": 2.6594594594594594,
-   "bets": 112,
-   "wins": 56,
-   "losses": 56,
-   "profit": -9.365950210170595,
-   "roi": -0.08362455544795175,
+   "lines": 194,
+   "log_loss_model": 0.6802102908294786,
+   "log_loss_market": 0.6789204920409102,
+   "model_mean": 2.6855060932384327,
+   "actual_mean": 2.6804123711340204,
+   "bets": 120,
+   "wins": 62,
+   "losses": 58,
+   "profit": -6.724695266860772,
+   "roi": -0.05603912722383977,
    "avg_clv": null,
    "clv_bets": 0
   },
   {
    "segment": "10+ games played",
-   "lines": 1405,
-   "log_loss_model": 0.6811338408669554,
-   "log_loss_market": 0.6804630049180849,
-   "model_mean": 2.721911358521806,
-   "actual_mean": 2.6284697508896797,
-   "bets": 814,
-   "wins": 438,
-   "losses": 376,
-   "profit": -10.79394828740102,
-   "roi": -0.013260378731450886,
+   "lines": 1663,
+   "log_loss_model": 0.6795369161531336,
+   "log_loss_market": 0.6797561092949292,
+   "model_mean": 2.72700866267646,
+   "actual_mean": 2.6470234515935056,
+   "bets": 964,
+   "wins": 520,
+   "losses": 444,
+   "profit": -9.276500665210278,
+   "roi": -0.009622926001255475,
    "avg_clv": null,
    "clv_bets": 0
   },
   {
    "segment": "Edge 10%+",
-   "lines": 68,
-   "log_loss_model": 0.7022565297386466,
-   "log_loss_market": 0.6783647883014821,
-   "model_mean": 2.7471573778555762,
-   "actual_mean": 2.3970588235294117,
-   "bets": 68,
-   "wins": 36,
-   "losses": 32,
-   "profit": -1.2094150665467231,
-   "roi": -0.017785515684510634,
+   "lines": 82,
+   "log_loss_model": 0.6716405797245547,
+   "log_loss_market": 0.6656785213485361,
+   "model_mean": 2.744244861851162,
+   "actual_mean": 2.3902439024390243,
+   "bets": 82,
+   "wins": 46,
+   "losses": 36,
+   "profit": 2.2999212289620985,
+   "roi": 0.028047819865391444,
    "avg_clv": null,
    "clv_bets": 0
   }
  ],
  "blend": {
-  "n": 1590,
-  "best_weight": 0.4,
-  "log_loss_best": 0.6799354789412787,
-  "log_loss_model": 0.6819542324789443,
-  "log_loss_market": 0.6807004577298508
+  "n": 1857,
+  "best_weight": 0.5,
+  "log_loss_best": 0.6783241187715008,
+  "log_loss_model": 0.679607263319105,
+  "log_loss_market": 0.6796688127158883
  },
  "calibration": [
   {
    "bin": 1,
-   "n": 318,
-   "model_p": 0.3887005515937173,
-   "market_p": 0.41876737866170743,
-   "actual": 0.4748427672955975
+   "n": 372,
+   "model_p": 0.38915590718264986,
+   "market_p": 0.41778604774233113,
+   "actual": 0.4435483870967742
   },
   {
    "bin": 2,
-   "n": 318,
-   "model_p": 0.4470372438477075,
-   "market_p": 0.4392166739539839,
-   "actual": 0.3805031446540881
+   "n": 372,
+   "model_p": 0.4481378439828227,
+   "market_p": 0.439724778742623,
+   "actual": 0.40053763440860213
   },
   {
    "bin": 3,
-   "n": 318,
-   "model_p": 0.49273628631686184,
-   "market_p": 0.4712576604797292,
-   "actual": 0.4119496855345912
+   "n": 372,
+   "model_p": 0.49473709372232727,
+   "market_p": 0.4723495866386128,
+   "actual": 0.43548387096774194
   },
   {
    "bin": 4,
-   "n": 318,
-   "model_p": 0.5530029325327084,
-   "market_p": 0.5200138225077378,
-   "actual": 0.5157232704402516
+   "n": 372,
+   "model_p": 0.5533694074541005,
+   "market_p": 0.5197158585051584,
+   "actual": 0.5053763440860215
   },
   {
    "bin": 5,
-   "n": 318,
-   "model_p": 0.6359139164631102,
-   "market_p": 0.5741298727333957,
-   "actual": 0.6383647798742138
+   "n": 369,
+   "model_p": 0.6361628942416997,
+   "market_p": 0.5738039606482641,
+   "actual": 0.6449864498644986
   }
  ],
  "scale_sweep": {
-  "n": 1590,
+  "n": 1857,
   "results": [
    {
     "scale": 0.7,
-    "log_loss_model": 0.7515344930569988,
+    "log_loss_model": 0.7501965259916831,
     "best_weight": 0.0,
-    "log_loss_best": 0.6807004577298508
+    "log_loss_best": 0.6796688127158883
    },
    {
     "scale": 0.75,
-    "log_loss_model": 0.7252708412509835,
+    "log_loss_model": 0.7237232460021426,
     "best_weight": 0.1,
-    "log_loss_best": 0.6805526323604753
+    "log_loss_best": 0.6795288168711489
    },
    {
     "scale": 0.8,
-    "log_loss_model": 0.7058789461089322,
+    "log_loss_model": 0.704142370958302,
     "best_weight": 0.1,
-    "log_loss_best": 0.6804083567720667
+    "log_loss_best": 0.6793532462747018
    },
    {
     "scale": 0.85,
-    "log_loss_model": 0.6925104812853452,
+    "log_loss_model": 0.6906020849437092,
     "best_weight": 0.2,
-    "log_loss_best": 0.6802728649580582
+    "log_loss_best": 0.6791284264029929
    },
    {
     "scale": 0.9,
-    "log_loss_model": 0.6844541318379477,
+    "log_loss_model": 0.6823882265108407,
     "best_weight": 0.3,
-    "log_loss_best": 0.6799667736344434
+    "log_loss_best": 0.6786796654062917
    },
    {
     "scale": 0.95,
-    "log_loss_model": 0.68110717899949,
-    "best_weight": 0.5,
-    "log_loss_best": 0.6796578965958964
+    "log_loss_model": 0.6788957320821278,
+    "best_weight": 0.6,
+    "log_loss_best": 0.6780392342094006
    },
    {
     "scale": 1.0,
-    "log_loss_model": 0.6819542324789443,
-    "best_weight": 0.4,
-    "log_loss_best": 0.6799354789412787
+    "log_loss_model": 0.679607263319105,
+    "best_weight": 0.5,
+    "log_loss_best": 0.6783241187715008
    },
    {
     "scale": 1.05,
-    "log_loss_model": 0.6865510303628705,
-    "best_weight": 0.2,
-    "log_loss_best": 0.6803775911334293
+    "log_loss_model": 0.6840769279179648,
+    "best_weight": 0.3,
+    "log_loss_best": 0.6790137189230002
    },
    {
     "scale": 1.1,
-    "log_loss_model": 0.69451190478196,
+    "log_loss_model": 0.6919176847976811,
     "best_weight": 0.1,
-    "log_loss_best": 0.6805734629934871
+    "log_loss_best": 0.6793717757452895
    }
   ],
-  "mean_ratio": 0.969059522490895
+  "mean_ratio": 0.9734961445766978
  },
  "walk_forward": {
-  "n": 1557,
-  "latest_scale": 0.9719268326657289,
-  "log_loss_scaled": 0.6827187970828098,
-  "log_loss_raw": 0.6817690284366134,
-  "log_loss_market": 0.68082026790835,
-  "best_weight": 0.3,
-  "log_loss_best": 0.6801868438562249
+  "n": 1824,
+  "latest_scale": 0.975962014587431,
+  "log_loss_scaled": 0.6802051275646572,
+  "log_loss_raw": 0.6794067081238289,
+  "log_loss_market": 0.6797524202610981,
+  "best_weight": 0.5,
+  "log_loss_best": 0.6785729155025961
  },
  "recent_bets": [
   {
@@ -445,6 +445,48 @@
    "actual": 7,
    "result": "win",
    "profit": 0.6060606060606061
+  },
+  {
+   "commence_time": "2026-12-13T03:10:00Z",
+   "game": "Nashville Predators at Seattle Kraken",
+   "player": "Filip Forsberg",
+   "book": "draftkings",
+   "line": 3.5,
+   "side": "Under",
+   "price": -165,
+   "edge": 0.10111455878587494,
+   "model_mean": 2.850585146613653,
+   "actual": 3,
+   "result": "win",
+   "profit": 0.6060606060606061
+  },
+  {
+   "commence_time": "2026-12-13T03:10:00Z",
+   "game": "Nashville Predators at Seattle Kraken",
+   "player": "Filip Forsberg",
+   "book": "fanduel",
+   "line": 3.5,
+   "side": "Under",
+   "price": -156,
+   "edge": 0.10637635157966374,
+   "model_mean": 2.850585146613653,
+   "actual": 3,
+   "result": "win",
+   "profit": 0.6410256410256411
+  },
+  {
+   "commence_time": "2026-12-13T03:10:00Z",
+   "game": "Nashville Predators at Seattle Kraken",
+   "player": "Steven Stamkos",
+   "book": "draftkings",
+   "line": 2.5,
+   "side": "Under",
+   "price": -160,
+   "edge": 0.037152603799777695,
+   "model_mean": 2.2720871000024907,
+   "actual": 2,
+   "result": "win",
+   "profit": 0.625
   },
   {
    "commence_time": "2026-12-13T02:10:00Z",
@@ -725,48 +767,6 @@
    "actual": 0,
    "result": "loss",
    "profit": -1.0
-  },
-  {
-   "commence_time": "2026-12-13T00:10:00Z",
-   "game": "Florida Panthers at Detroit Red Wings",
-   "player": "Sam Reinhart",
-   "book": "draftkings",
-   "line": 2.5,
-   "side": "Over",
-   "price": 115,
-   "edge": 0.062180188458243135,
-   "model_mean": 2.6917428816916056,
-   "actual": 3,
-   "result": "win",
-   "profit": 1.15
-  },
-  {
-   "commence_time": "2026-12-13T00:10:00Z",
-   "game": "Florida Panthers at Detroit Red Wings",
-   "player": "Sam Reinhart",
-   "book": "fanduel",
-   "line": 2.5,
-   "side": "Over",
-   "price": 116,
-   "edge": 0.06142617505051379,
-   "model_mean": 2.6917428816916056,
-   "actual": 3,
-   "result": "win",
-   "profit": 1.16
-  },
-  {
-   "commence_time": "2026-12-13T00:10:00Z",
-   "game": "Florida Panthers at Detroit Red Wings",
-   "player": "Seth Jones",
-   "book": "draftkings",
-   "line": 1.5,
-   "side": "Over",
-   "price": -130,
-   "edge": 0.04985593603574767,
-   "model_mean": 1.9652909196260775,
-   "actual": 3,
-   "result": "win",
-   "profit": 0.7692307692307693
   }
  ]
 }
