@@ -2648,5 +2648,30 @@
     "away_goals": 4,
     "home_goals": 3,
     "period_type": "REG"
+  },
+  "2026-12-14|COL|UTA": {
+    "away_goals": 3,
+    "home_goals": 2,
+    "period_type": "OT"
+  },
+  "2026-12-14|MTL|EDM": {
+    "away_goals": 1,
+    "home_goals": 4,
+    "period_type": "REG"
+  },
+  "2026-12-14|OTT|BUF": {
+    "away_goals": 4,
+    "home_goals": 3,
+    "period_type": "OT"
+  },
+  "2026-12-14|PHI|FLA": {
+    "away_goals": 3,
+    "home_goals": 4,
+    "period_type": "SO"
+  },
+  "2026-12-14|SJS|VAN": {
+    "away_goals": 2,
+    "home_goals": 5,
+    "period_type": "REG"
   }
 }
