@@ -46,3 +46,28 @@ def bucket_table(rows: List[dict], key: str, buckets: list, label: str) -> List[
             'Profit': profit, 'ROI': profit / (STAKE * len(priced)) if priced else None,
         })
     return out
+
+
+PICK_BUCKETS = [(0.0, 0.40, 'Under 40%'), (0.40, 0.45, '40-45%'), (0.45, 0.50, '45-50%'),
+                (0.50, 0.55, '50-55%'), (0.55, 0.60, '55-60%'), (0.60, 1.01, '60%+')]
+LINE_EDGE_BUCKETS = [(0.0, 0.01, '0 to 1%'), (0.01, 0.03, '1 to 3%'), (0.03, 0.06, '3 to 6%'), (0.06, 1.0, '6%+')]
+
+
+def market_pick_rows(market_rows: List[dict], market: str, stage: Optional[str] = None) -> List[dict]:
+    """Every graded, non-push game in a market, on the side the model likes more than the market does."""
+    rows = []
+    for r in market_rows:
+        if r['market'] != market or r['status'] != 'graded' or r['outcome'] is None:
+            continue
+        if stage and r['stage'] != stage:
+            continue
+        side_a = r['model_p'] >= r['market_p']
+        won = (r['outcome'] == 1) == side_a
+        odds = r.get('bet_odds')
+        rows.append({
+            'won': won, 'odds': odds, 'edge': r['edge'],
+            'profit': None if odds is None else (win_profit(odds) if won else -STAKE),
+            'model_p': r['model_p'] if side_a else 1 - r['model_p'],
+            'market_p': r['market_p'] if side_a else 1 - r['market_p'],
+        })
+    return rows

@@ -15,7 +15,9 @@ from src.utils.totals_diagnostics import blend_weight, calibration_table, total_
 from src.utils.daily_goals import daily_goal_projection
 from src.utils.day_record import day_record
 from src.utils.gap_stats import gap_summary, log_loss_gaps
-from src.utils.ml_buckets import EDGE_BUCKETS, MODEL_BUCKETS, bucket_table, ml_pick_rows
+from src.utils.ml_buckets import (
+    EDGE_BUCKETS, LINE_EDGE_BUCKETS, MODEL_BUCKETS, PICK_BUCKETS, bucket_table, market_pick_rows, ml_pick_rows,
+)
 from src.utils.performance import (
     SEGMENT_LABELS, STAKE, daily_summary, day_summary, ledger_totals, load_final_scores, load_pick_log,
     load_scorecard, money, pick_ledger, picks_for_date, segment_rows, verdict,
@@ -230,6 +232,36 @@ else:
                 'Edge': format(r['edge'], '+.1%'), 'Result': r['bet_result'].title(),
                 'Profit': money(r['profit']),
             } for r in placed]), width='stretch', hide_index=True)
+
+    st.markdown('**Totals and puck lines by model %**')
+    only_established = st.checkbox(
+        'Only games where both teams have played 20+ games', value=True, key='pick_buckets_established')
+    bucket_stage = SEGMENT_LABELS['established'] if only_established else None
+    for market in ('Total', 'Puck line'):
+        pick_rows = market_pick_rows(market_rows, market, bucket_stage)
+        st.markdown('{} ({} graded games)'.format(market, len(pick_rows)))
+        if not pick_rows:
+            st.caption('No graded games yet.')
+            continue
+        for title, key, buckets, label in (
+            ('By the model\'s win % for the side it likes', 'model_p', PICK_BUCKETS, 'Model win %'),
+            ('By edge over the market', 'edge', LINE_EDGE_BUCKETS, 'Edge'),
+        ):
+            bucket_rows = bucket_table(pick_rows, key, buckets, label)
+            st.caption(title)
+            if not bucket_rows:
+                continue
+            bucket_df = pd.DataFrame(bucket_rows)
+            for column in ('Actual win %', 'Avg model %', 'Avg market %'):
+                bucket_df[column] = bucket_df[column].map(lambda v: 'n/a' if v is None else format(v, '.1%'))
+            bucket_df['Profit'] = bucket_df['Profit'].map(money)
+            bucket_df['ROI'] = bucket_df['ROI'].map(lambda v: 'n/a' if v is None else format(v, '+.1%'))
+            st.dataframe(bucket_df, width='stretch', hide_index=True)
+    st.caption(
+        'Every graded game that did not push, on the side the model likes more than the market does, at the logged '
+        'price and a flat ${:.0f}. This includes games below the 3% edge threshold, so it is wider than the simulated '
+        'bets above. Compare Actual win % with Avg model % and Avg market %; small buckets are mostly noise.'.format(STAKE)
+    )
 
 if market_table:
     with st.expander('Diagnostics: where the model loses'):
