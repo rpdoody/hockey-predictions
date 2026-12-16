@@ -177,10 +177,21 @@ upcoming = sorted(
      and r['edge'] >= MIN_EDGE),
     key=lambda r: (r['date'], -r['edge']),
 )
+
+
+def picked_side_probs(row):
+    '''Model and market win % for the side being bet; the stored values are for the Over or home side.'''
+    if row['model_p'] >= row['market_p']:
+        return row['model_p'], row['market_p']
+    return 1 - row['model_p'], 1 - row['market_p']
+
+
 if upcoming:
     st.dataframe(pd.DataFrame([{
         'Date': r['date'], 'Game': r['game'], 'Market': r['market'], 'Bet': r['bet_side'],
         'Line': r['line'], 'Line source': r['line_source'], 'Odds': format(r['bet_odds'], '+d'),
+        'Model win %': format(picked_side_probs(r)[0], '.1%'),
+        'Market win %': format(picked_side_probs(r)[1], '.1%'),
         'Edge': format(r['edge'], '+.1%'), 'Stage': r['stage'],
     } for r in upcoming]), width='stretch', hide_index=True)
     st.caption(
