@@ -15,6 +15,7 @@ from src.utils.totals_diagnostics import blend_weight, calibration_table, total_
 from src.utils.daily_goals import daily_goal_projection
 from src.utils.day_record import day_record
 from src.utils.gap_stats import gap_summary, log_loss_gaps
+from src.utils.ml_buckets import EDGE_BUCKETS, MODEL_BUCKETS, bucket_table, ml_pick_rows
 from src.utils.performance import (
     SEGMENT_LABELS, STAKE, daily_summary, day_summary, ledger_totals, load_final_scores, load_pick_log,
     load_scorecard, money, pick_ledger, picks_for_date, segment_rows, verdict,
@@ -98,6 +99,33 @@ else:
         note += ' {} graded pick(s) had no logged moneyline: they count in the record but not in the dollars.'.format(
             totals['unpriced'])
     st.caption(note)
+
+st.divider()
+st.subheader('Moneyline picks by model win %')
+ml_rows = ml_pick_rows(entries, scores)
+if not ml_rows:
+    st.info('No graded moneyline picks yet.')
+else:
+    for title, key, buckets, label in (
+        ('By the model\'s win % for the pick', 'model_p', MODEL_BUCKETS, 'Model win %'),
+        ('By edge over the market (model % minus no-margin market %)', 'edge', EDGE_BUCKETS, 'Edge'),
+    ):
+        bucket_rows = bucket_table(ml_rows, key, buckets, label)
+        st.markdown('**{}**'.format(title))
+        if not bucket_rows:
+            st.caption('No picks in these buckets yet.')
+            continue
+        bucket_df = pd.DataFrame(bucket_rows)
+        for column in ('Actual win %', 'Avg model %', 'Avg market %'):
+            bucket_df[column] = bucket_df[column].map(lambda v: 'n/a' if v is None else format(v, '.1%'))
+        bucket_df['Profit'] = bucket_df['Profit'].map(money)
+        bucket_df['ROI'] = bucket_df['ROI'].map(lambda v: 'n/a' if v is None else format(v, '+.1%'))
+        st.dataframe(bucket_df, width='stretch', hide_index=True)
+    st.caption(
+        'Every graded pick, the side the model favors, at the moneyline logged before the start and a flat ${:.0f}. '
+        'Compare Actual win % with Avg model % and Avg market % to see which probabilities were honest; ROI also depends '
+        'on the price. Buckets with fewer than a few hundred picks are mostly noise.'.format(STAKE)
+    )
 
 st.divider()
 st.subheader('Is the model beating the market?')
