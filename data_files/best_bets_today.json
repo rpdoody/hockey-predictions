@@ -1,10 +1,25 @@
 {
   "meta": {
     "sport": "NHL",
-    "generated_at": "2026-12-16T11:33:39.135971+00:00",
+    "generated_at": "2026-12-17T07:01:44.340613+00:00",
     "model_version": "1.0.0",
-    "season": "2026",
-    "notes": "No NHL picks for 2026-12-16"
+    "season": "2026"
   },
-  "bets": []
+  "bets": [
+    {
+      "game_date": "2026-12-17",
+      "game_time": "7:00 PM ET",
+      "game": "SEA @ CBJ",
+      "home_team": "CBJ",
+      "away_team": "SEA",
+      "bet_type": "Moneyline",
+      "pick": "SEA",
+      "confidence": 0.4467,
+      "edge": 0.0335,
+      "tier": "Strong",
+      "odds": "+142",
+      "line": null,
+      "notes": "Legacy"
+    }
+  ]
 }
