@@ -1,0 +1,20 @@
+{
+  "game_id": "401892959",
+  "home_team": "COL",
+  "away_team": "CAR",
+  "start_time": "2026-12-19T02:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-17T17:03:34+00:00",
+      "provider": "DraftKings",
+      "home_ml": 102,
+      "away_ml": -122,
+      "total": 6.5,
+      "over_odds": -118,
+      "under_odds": -102,
+      "home_pl_odds": -238,
+      "away_pl_odds": 195,
+      "home_pl_line": 1.5
+    }
+  ]
+}
