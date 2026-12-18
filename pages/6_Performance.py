@@ -226,6 +226,40 @@ for col, market in zip(record_cols, ('Total', 'Puck line')):
             delta=money(rec['profit']), help='Wins-losses-pushes and profit on simulated bets (20+ games played) for {}.'.format(prior_day),
         )
 
+bet_days = sorted(
+    {r['date'] for r in market_rows if r['bet_result'] and r['stage'] == SEGMENT_LABELS['established']},
+    reverse=True,
+)
+st.markdown('**Bets by day**')
+if not bet_days:
+    st.caption('No graded simulated bets yet.')
+else:
+    bet_day = st.selectbox('Game date', bet_days, key='bets_by_day')
+    day_bets = sorted(
+        (r for r in market_rows
+         if r['date'] == bet_day and r['bet_result'] and r['stage'] == SEGMENT_LABELS['established']),
+        key=lambda r: (r['market'], -r['edge']),
+    )
+    day_rec = day_record(market_rows, bet_day, stage=SEGMENT_LABELS['established'])
+    for col, market in zip(st.columns(2), ('Total', 'Puck line')):
+        rec = day_rec[market]
+        if not rec['bets']:
+            col.metric(market, 'No bets')
+        else:
+            col.metric(
+                market, '{}-{}-{}'.format(rec['wins'], rec['losses'], rec['pushes']),
+                delta=money(rec['profit']), help='Wins-losses-pushes and profit on simulated bets (20+ games played) for {}.'.format(bet_day),
+            )
+    st.dataframe(bold_model_win_by_market(pd.DataFrame([{
+        'Game': r['game'], 'Market': r['market'], 'Bet': r['bet_side'],
+        'Line': line_text(r['line']), 'Odds': format(r['bet_odds'], '+d'),
+        'Model win %': format(picked_side_probs(r)[0], '.1%'),
+        'Market win %': format(picked_side_probs(r)[1], '.1%'),
+        'Edge': format(r['edge'], '+.1%'), 'Result': r['bet_result'].title(),
+        'Profit': money(r['profit']),
+    } for r in day_bets])), width='stretch', hide_index=True)
+    st.caption('Only dates with graded simulated bets are listed. Games where both teams have played 20 or more games.')
+
 if not market_table:
     st.info('No graded totals or puck lines yet. This fills in once games with saved odds have final scores.')
 else:
