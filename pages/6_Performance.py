@@ -188,10 +188,18 @@ def picked_side_probs(row):
     return 1 - row['model_p'], 1 - row['market_p']
 
 
+def line_text(value):
+    '''Line without trailing zeros: 6.5, -1.5, 6.'''
+    try:
+        return format(float(value), 'g')
+    except (TypeError, ValueError):
+        return '' if value is None else str(value)
+
+
 if upcoming:
     st.dataframe(bold_model_win_by_market(pd.DataFrame([{
         'Date': r['date'], 'Game': r['game'], 'Market': r['market'], 'Bet': r['bet_side'],
-        'Line': r['line'], 'Line source': r['line_source'], 'Odds': format(r['bet_odds'], '+d'),
+        'Line': line_text(r['line']), 'Odds': format(r['bet_odds'], '+d'),
         'Model win %': format(picked_side_probs(r)[0], '.1%'),
         'Market win %': format(picked_side_probs(r)[1], '.1%'),
         'Edge': format(r['edge'], '+.1%'), 'Stage': r['stage'],
@@ -241,8 +249,8 @@ else:
     if placed:
         with st.expander('Simulated bets ({})'.format(len(placed))):
             st.dataframe(pd.DataFrame([{
-                'Date': r['date'], 'Game': r['game'], 'Market': r['market'], 'Line': r['line'],
-                'Line source': r['line_source'], 'Bet': r['bet_side'], 'Odds': format(r['bet_odds'], '+d'),
+                'Date': r['date'], 'Game': r['game'], 'Market': r['market'], 'Line': line_text(r['line']),
+                'Bet': r['bet_side'], 'Odds': format(r['bet_odds'], '+d'),
                 'Edge': format(r['edge'], '+.1%'), 'Result': r['bet_result'].title(),
                 'Profit': money(r['profit']),
             } for r in placed]), width='stretch', hide_index=True)
