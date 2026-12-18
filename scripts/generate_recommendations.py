@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from src.api.nhl_client import NHLClient
+from src.api.team_stats_fallback import install_team_stats_fallback
 from src.models.expected_goals import (
     TeamMetrics,
     calculate_expected_goals,
@@ -134,8 +135,10 @@ def _prior_stats(client, abbrev: str, season: str, cache: dict) -> dict:
 def main() -> None:
     client = NHLClient(cache_ttl_minutes=60)
     season_id = current_season_id()
+    # The stats host has rejected season requests; fall back to the standings feed for team goals
+    install_team_stats_fallback(client, season_id)
 
-    # ── 1. Fetch upcoming games with odds ──────────────────────────────────────
+    # ── 1. Fetch upcoming games with odds ────────────────────────────────────────────────
     print(f"[generate_recommendations] Season {season_id}. Fetching upcoming games with odds...")
     try:
         odds_games = client.get_espn_odds(days_ahead=LOOKAHEAD_DAYS)
@@ -149,7 +152,7 @@ def main() -> None:
         OUT_PATH.write_text(json.dumps([], indent=2))
         return
 
-    # ── 2. Load team analytics (best effort) ─────────────────────────────
+    # ── 2. Load team analytics (best effort) ─────────────────────────────────────────────
     print("[generate_recommendations] Loading team analytics...")
     try:
         analytics_data = client.get_team_analytics(season=season_id)
@@ -157,11 +160,12 @@ def main() -> None:
         print(f"[generate_recommendations] Analytics fetch failed: {e} — using legacy model")
         analytics_data = {}
 
-    # ── 3. Build recommendations ────────────────────────────────────────
+    # ── 3. Build recommendations ──────────────────────────────────────────────────
     recommendations = []
     log_records = []
     prior_cache: dict = {}
     schedule_cache: dict = {}
+    scheduled_seen = 0
 
     for game in odds_games:
         home_abbr = game.get("home_team")
@@ -172,6 +176,7 @@ def main() -> None:
 
         if not _is_scheduled(game):
             continue
+        scheduled_seen += 1
 
         # Dates and times in Eastern, not the runner's UTC
         start_et = to_eastern(game.get("date", ""))
@@ -199,11 +204,12 @@ def main() -> None:
         home_implied = _american_to_prob(home_ml)
         away_implied = _american_to_prob(away_ml)
 
-        # ── 4. Team stats for xG model ────────────────────────────
+        # ── 4. Team stats for xG model ─────────────────────────────────────────
         try:
             home_stats = client.get_team_summary(home_abbr, season=season_id) or {}
             away_stats = client.get_team_summary(away_abbr, season=season_id) or {}
-        except Exception:
+        except Exception as exc:
+            print(f"[generate_recommendations] Team stats error for {away_abbr} @ {home_abbr}: {exc}")
             home_stats = away_stats = {}
 
         current_gp = (home_stats.get("games_played"), away_stats.get("games_played"))
@@ -239,7 +245,8 @@ def main() -> None:
             try:
                 home_stats = client.get_team_summary(home_abbr, season=prior_id) or {}
                 away_stats = client.get_team_summary(away_abbr, season=prior_id) or {}
-            except Exception:
+            except Exception as exc:
+                print(f"[generate_recommendations] Prior-season stats error for {away_abbr} @ {home_abbr}: {exc}")
                 home_stats = away_stats = {}
             if not home_stats or not away_stats:
                 print(
@@ -327,7 +334,7 @@ def main() -> None:
             **rest_fields(game_date, team_game_dates(client, away_abbr, season_id, schedule_cache), "away"),
         })
 
-        # ── 5. Edge calculation ──────────────────────────────────────
+        # ── 5. Edge calculation ──────────────────────────────────────────────────────
         if home_implied is not None and not prior_only and early_blend is None:
             home_edge = home_win_prob - home_implied
             if home_edge >= min_edge:
@@ -364,13 +371,20 @@ def main() -> None:
                     "notes":          model_source,
                 })
 
-    # ── 6. Write output ────────────────────────────────────────────
+    # ── 6. Write output ─────────────────────────────────────────────────────────
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(recommendations, indent=2, ensure_ascii=False))
     log_path = append_pick_log(log_records, LOG_DIR)
     print(f"[generate_recommendations] Wrote {len(recommendations)} recommendations → {OUT_PATH}")
     if log_path:
         print(f"[generate_recommendations] Logged {len(log_records)} evaluated games → {log_path}")
+    if scheduled_seen and not log_records:
+        # Fail the step so a silent data outage shows up as a red run, not an empty pick log
+        print(
+            f"[generate_recommendations] ERROR: {scheduled_seen} scheduled games but none could be "
+            "evaluated; check the team stats source"
+        )
+        sys.exit(1)
 
 
 if __name__ == "__main__":
