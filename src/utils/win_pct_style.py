@@ -1,13 +1,21 @@
 """Bold the model win % cells that fall in the bands that have paid off historically.
 
-Bold: 55.0% up to (not including) 60.0%, and 65.0% or higher.
-Regular: everything else, including 50-55%, 60-65%, below 50% and n/a.
-The check reads the text shown in the table, so a cell that displays 60.0% is never bold.
+Daily picks (moneyline): bold 55.0% up to (not including) 60.0%, and 65.0% or higher.
+Upcoming totals: bold 50.0% up to 60.0%.
+Upcoming puck lines: bold 40.0% up to 45.0%, and 50.0% up to 60.0%.
+Everything else is regular, including n/a. Each band includes its lower edge and excludes its
+upper edge. The check reads the text shown in the table, so a cell that displays 60.0% is
+never treated as 59.9%.
 """
 from typing import Optional
 
 BOLD = 'font-weight: 700;'
 PLAIN = 'font-weight: 400;'
+
+MARKET_BANDS = {
+    'Total': ((50.0, 60.0),),
+    'Puck line': ((40.0, 45.0), (50.0, 60.0)),
+}
 
 
 def parse_pct(text) -> Optional[float]:
@@ -22,6 +30,10 @@ def is_bold_band(points: Optional[float]) -> bool:
     return points is not None and (55.0 <= points < 60.0 or points >= 65.0)
 
 
+def in_bands(points: Optional[float], bands) -> bool:
+    return points is not None and any(low <= points < high for low, high in bands)
+
+
 def bold_model_win(df, column: str = 'Model win %'):
     """Return a Styler that bolds the banded cells of `column`; the frame itself is unchanged."""
     if column not in df.columns:
@@ -29,5 +41,18 @@ def bold_model_win(df, column: str = 'Model win %'):
 
     def style(col):
         return [BOLD if is_bold_band(parse_pct(v)) else PLAIN for v in col]
+
+    return df.style.apply(style, subset=[column])
+
+
+def bold_model_win_by_market(df, column: str = 'Model win %', market_column: str = 'Market', bands=None):
+    """Like bold_model_win, but each row uses the bands for its own market (Total or Puck line)."""
+    bands = MARKET_BANDS if bands is None else bands
+    if column not in df.columns or market_column not in df.columns:
+        return df
+    markets = df[market_column].tolist()
+
+    def style(col):
+        return [BOLD if in_bands(parse_pct(v), bands.get(m, ())) else PLAIN for v, m in zip(col, markets)]
 
     return df.style.apply(style, subset=[column])

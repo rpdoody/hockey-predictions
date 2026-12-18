@@ -22,7 +22,7 @@ from src.utils.performance import (
     SEGMENT_LABELS, STAKE, daily_summary, day_summary, ledger_totals, load_final_scores, load_pick_log,
     load_scorecard, money, pick_ledger, picks_for_date, segment_rows, verdict,
 )
-from src.utils.win_pct_style import bold_model_win
+from src.utils.win_pct_style import bold_model_win, bold_model_win_by_market
 
 st.title('📈 Performance Tracker')
 
@@ -189,16 +189,17 @@ def picked_side_probs(row):
 
 
 if upcoming:
-    st.dataframe(pd.DataFrame([{
+    st.dataframe(bold_model_win_by_market(pd.DataFrame([{
         'Date': r['date'], 'Game': r['game'], 'Market': r['market'], 'Bet': r['bet_side'],
         'Line': r['line'], 'Line source': r['line_source'], 'Odds': format(r['bet_odds'], '+d'),
         'Model win %': format(picked_side_probs(r)[0], '.1%'),
         'Market win %': format(picked_side_probs(r)[1], '.1%'),
         'Edge': format(r['edge'], '+.1%'), 'Stage': r['stage'],
-    } for r in upcoming]), width='stretch', hide_index=True)
+    } for r in upcoming])), width='stretch', hide_index=True)
     st.caption(
         'Simulated and unvalidated. Odds come from the last snapshot saved when the pick was logged, so confirm '
-        'the current line and price before betting. Only games where both teams have played 20 or more games are shown.'
+        'the current line and price before betting. Only games where both teams have played 20 or more games are shown. '
+        'Model win % is bold in the bands that have paid off so far: 50-60% for totals, 40-45% and 50-60% for puck lines.'
     )
 else:
     st.info('No upcoming totals or puck-line bets meet the edge threshold yet.')
