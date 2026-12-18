@@ -1,0 +1,20 @@
+{
+  "game_id": "401892964",
+  "home_team": "TOR",
+  "away_team": "TBL",
+  "start_time": "2026-12-20T00:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-18T17:03:52+00:00",
+      "provider": "Draft Kings",
+      "home_ml": 114,
+      "away_ml": -135,
+      "total": 6.5,
+      "over_odds": 102,
+      "under_odds": -122,
+      "home_pl_odds": -218,
+      "away_pl_odds": 180,
+      "home_pl_line": 1.5
+    }
+  ]
+}

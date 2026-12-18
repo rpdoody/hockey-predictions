@@ -1,0 +1,20 @@
+{
+  "game_id": "401892965",
+  "home_team": "WSH",
+  "away_team": "STL",
+  "start_time": "2026-12-20T00:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-18T17:03:52+00:00",
+      "provider": "Draft Kings",
+      "home_ml": -175,
+      "away_ml": 145,
+      "total": 6.5,
+      "over_odds": -112,
+      "under_odds": -108,
+      "home_pl_odds": 142,
+      "away_pl_odds": -170,
+      "home_pl_line": -1.5
+    }
+  ]
+}

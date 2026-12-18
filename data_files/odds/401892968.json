@@ -1,0 +1,20 @@
+{
+  "game_id": "401892968",
+  "home_team": "WPG",
+  "away_team": "DAL",
+  "start_time": "2026-12-20T00:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-18T17:03:52+00:00",
+      "provider": "Draft Kings",
+      "home_ml": 110,
+      "away_ml": -130,
+      "total": 5.5,
+      "over_odds": -115,
+      "under_odds": -105,
+      "home_pl_odds": -230,
+      "away_pl_odds": 190,
+      "home_pl_line": 1.5
+    }
+  ]
+}

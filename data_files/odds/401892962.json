@@ -1,0 +1,20 @@
+{
+  "game_id": "401892962",
+  "home_team": "FLA",
+  "away_team": "CGY",
+  "start_time": "2026-12-19T18:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-18T17:03:52+00:00",
+      "provider": "Draft Kings",
+      "home_ml": -238,
+      "away_ml": 195,
+      "total": 6.5,
+      "over_odds": 120,
+      "under_odds": -142,
+      "home_pl_odds": 105,
+      "away_pl_odds": -125,
+      "home_pl_line": -1.5
+    }
+  ]
+}
