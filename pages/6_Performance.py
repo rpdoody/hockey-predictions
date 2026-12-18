@@ -22,6 +22,7 @@ from src.utils.performance import (
     SEGMENT_LABELS, STAKE, daily_summary, day_summary, ledger_totals, load_final_scores, load_pick_log,
     load_scorecard, money, pick_ledger, picks_for_date, segment_rows, verdict,
 )
+from src.utils.win_pct_style import bold_model_win
 
 st.title('📈 Performance Tracker')
 
@@ -34,12 +35,13 @@ chosen = st.date_input('Game date', value=yesterday)
 rows = picks_for_date(entries, scores, chosen.isoformat())
 st.write(day_summary(rows))
 if rows:
-    st.dataframe(pd.DataFrame(rows), width='stretch', hide_index=True)
+    st.dataframe(bold_model_win(pd.DataFrame(rows)), width='stretch', hide_index=True)
 st.caption(
     'The pick is the side the blended model favors, using the last prediction logged before '
     'the game started. Odds are the moneyline logged for that side at the same time. Edge is the '
     'model probability minus the market probability with the margin removed. Win/loss is on the '
-    'final score, so it works from the first game, but a few games say very little about model quality.'
+    'final score, so it works from the first game, but a few games say very little about model quality. '
+    'Model win % is bold when it is 55-60% or 65% and up.'
 )
 
 st.divider()
