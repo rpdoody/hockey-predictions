@@ -2748,5 +2748,45 @@
     "away_goals": 4,
     "home_goals": 3,
     "period_type": "SO"
+  },
+  "2026-12-17|BOS|STL": {
+    "away_goals": 5,
+    "home_goals": 3,
+    "period_type": "REG"
+  },
+  "2026-12-17|CBJ|SEA": {
+    "away_goals": 3,
+    "home_goals": 4,
+    "period_type": "OT"
+  },
+  "2026-12-17|EDM|DAL": {
+    "away_goals": 1,
+    "home_goals": 5,
+    "period_type": "REG"
+  },
+  "2026-12-17|NJD|TOR": {
+    "away_goals": 1,
+    "home_goals": 2,
+    "period_type": "REG"
+  },
+  "2026-12-17|PIT|LAK": {
+    "away_goals": 3,
+    "home_goals": 2,
+    "period_type": "OT"
+  },
+  "2026-12-17|TBL|CGY": {
+    "away_goals": 3,
+    "home_goals": 4,
+    "period_type": "OT"
+  },
+  "2026-12-17|UTA|CAR": {
+    "away_goals": 0,
+    "home_goals": 1,
+    "period_type": "REG"
+  },
+  "2026-12-17|WSH|DET": {
+    "away_goals": 4,
+    "home_goals": 1,
+    "period_type": "REG"
   }
 }
