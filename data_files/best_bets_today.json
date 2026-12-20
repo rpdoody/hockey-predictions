@@ -1,10 +1,25 @@
 {
   "meta": {
     "sport": "NHL",
-    "generated_at": "2026-12-20T02:23:33.884932+00:00",
+    "generated_at": "2026-12-20T07:01:43.292709+00:00",
     "model_version": "1.0.0",
-    "season": "2026",
-    "notes": "No NHL picks for 2026-12-19"
+    "season": "2026"
   },
-  "bets": []
+  "bets": [
+    {
+      "game_date": "2026-12-20",
+      "game_time": "8:00 PM ET",
+      "game": "SEA @ COL",
+      "home_team": "COL",
+      "away_team": "SEA",
+      "bet_type": "Moneyline",
+      "pick": "SEA",
+      "confidence": 0.3186,
+      "edge": 0.0408,
+      "tier": "Strong",
+      "odds": "+260",
+      "line": null,
+      "notes": "Legacy"
+    }
+  ]
 }
