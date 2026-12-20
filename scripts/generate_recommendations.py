@@ -32,6 +32,7 @@ from src.models.expected_goals import (
 from src.models.blend_projection import blend_projection
 from src.models.win_probability import calculate_win_probability
 from src.models.gap_stretch import stretched_fields
+from src.utils.goalie_probables import goalie_fields, probables_by_game
 from src.utils.pick_log import append_pick_log, source_version
 from src.utils.rest_days import rest_fields, team_game_dates
 from src.utils.season import current_season_id, to_eastern
@@ -166,6 +167,8 @@ def main() -> None:
     prior_cache: dict = {}
     schedule_cache: dict = {}
     scheduled_seen = 0
+    # Probable goalies from the same scoreboard the odds came from; logged only, never used by the model
+    goalie_map = probables_by_game(client, LOOKAHEAD_DAYS)
 
     for game in odds_games:
         home_abbr = game.get("home_team")
@@ -332,6 +335,7 @@ def main() -> None:
             # Logged only: not used by the model or the recommendations
             **rest_fields(game_date, team_game_dates(client, home_abbr, season_id, schedule_cache), "home"),
             **rest_fields(game_date, team_game_dates(client, away_abbr, season_id, schedule_cache), "away"),
+            **goalie_fields(goalie_map.get(str(game.get("game_id")))),
         })
 
         # ── 5. Edge calculation ──────────────────────────────────────────────────────
