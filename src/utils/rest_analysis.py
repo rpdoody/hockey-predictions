@@ -3,7 +3,10 @@
 Analysis only. Nothing here changes the model or the recommendations.
 '''
 import math
-from typing import Callable, Dict, List, Optional
+from datetime import date
+from typing import Callable, Dict, List, Optional, Tuple
+
+from src.utils.rest_days import rest_fields
 
 REST_CAP = 4
 SITUATIONS = ('neither back-to-back', 'home back-to-back only', 'away back-to-back only', 'both back-to-back')
@@ -83,3 +86,35 @@ def format_table(title: str, groups: Dict[str, List[dict]], order) -> List[str]:
             name, s['n'], s['home_win_rate'], s['avg_model'], s['avg_market'],
             s['model_miss'], s['market_miss'], s['z'], s['bets'], s['units']))
     return lines
+
+
+def season_for_date(game_date) -> Optional[str]:
+    '''NHL season id (such as 20262027) a game date falls in, or None if the date cannot be read.'''
+    try:
+        day = date.fromisoformat(str(game_date)[:10])
+    except ValueError:
+        return None
+    start = day.year if day.month >= 8 else day.year - 1
+    return f'{start}{start + 1}'
+
+
+def fill_missing_rest(records: List[dict], dates_for: Callable[[str, str], list]) -> Tuple[List[dict], int]:
+    '''Copies of the records with rest fields computed from team schedules wherever the log has none.
+
+    Logged values are kept as they are, and the pick log itself is never written. Returns the records
+    and how many now have rest data for both teams that did not before.
+    '''
+    filled, added = [], 0
+    for record in records:
+        season = season_for_date(record.get('game_date'))
+        missing = [side for side in ('home', 'away') if record.get(f'{side}_rest_days') is None]
+        if not missing or season is None:
+            filled.append(record)
+            continue
+        updated = dict(record)
+        for side in missing:
+            updated.update(rest_fields(record['game_date'], dates_for(record.get(f'{side}_team'), season), side))
+        filled.append(updated)
+        if updated.get('home_rest_days') is not None and updated.get('away_rest_days') is not None:
+            added += 1
+    return filled, added
