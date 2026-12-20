@@ -37,7 +37,7 @@ class NHLClient:
         "NYI": 2, "NYR": 3, "OTT": 9, "PHI": 4, "PIT": 5, "SEA": 55,
         "SJS": 28, "STL": 19, "TBL": 14, "TOR": 10, "VAN": 23, "VGK": 54,
         "WPG": 52, "WSH": 15,
-        "UTA": 53,  # Utah Hockey Club (2024-25 onwards)
+        "UTA": 68,  # Utah Mammoth (current stats id)
         "ARI": 53,  # Arizona Coyotes (historical, through 2023-24)
     }
     
