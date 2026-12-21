@@ -1,0 +1,20 @@
+{
+  "game_id": "401892992",
+  "home_team": "SEA",
+  "away_team": "SJS",
+  "start_time": "2026-12-23T02:40Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-21T23:03:22+00:00",
+      "provider": "DraftKings",
+      "home_ml": 102,
+      "away_ml": -122,
+      "total": 6.5,
+      "over_odds": -125,
+      "under_odds": 105,
+      "home_pl_odds": -250,
+      "away_pl_odds": 205,
+      "home_pl_line": 1.5
+    }
+  ]
+}

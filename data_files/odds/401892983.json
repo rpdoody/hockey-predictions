@@ -1,0 +1,20 @@
+{
+  "game_id": "401892983",
+  "home_team": "TBL",
+  "away_team": "STL",
+  "start_time": "2026-12-23T00:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-21T23:03:22+00:00",
+      "provider": "DraftKings",
+      "home_ml": -225,
+      "away_ml": 185,
+      "total": 6.5,
+      "over_odds": 105,
+      "under_odds": -125,
+      "home_pl_odds": 105,
+      "away_pl_odds": -125,
+      "home_pl_line": -1.5
+    }
+  ]
+}
