@@ -1,23 +1,23 @@
 {
   "meta": {
     "sport": "NHL",
-    "generated_at": "2026-12-20T11:33:27.000674+00:00",
+    "generated_at": "2026-12-21T07:01:53.647694+00:00",
     "model_version": "1.0.0",
     "season": "2026"
   },
   "bets": [
     {
-      "game_date": "2026-12-20",
-      "game_time": "8:00 PM ET",
-      "game": "SEA @ COL",
-      "home_team": "COL",
-      "away_team": "SEA",
+      "game_date": "2026-12-21",
+      "game_time": "9:00 PM ET",
+      "game": "UTA @ VAN",
+      "home_team": "VAN",
+      "away_team": "UTA",
       "bet_type": "Moneyline",
-      "pick": "SEA",
-      "confidence": 0.3186,
-      "edge": 0.0408,
+      "pick": "VAN",
+      "confidence": 0.3532,
+      "edge": 0.0455,
       "tier": "Strong",
-      "odds": "+260",
+      "odds": "+225",
       "line": null,
       "notes": "Legacy"
     }
