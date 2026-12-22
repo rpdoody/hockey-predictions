@@ -1,23 +1,53 @@
 {
   "meta": {
     "sport": "NHL",
-    "generated_at": "2026-12-21T11:33:55.186171+00:00",
+    "generated_at": "2026-12-22T07:01:40.724932+00:00",
     "model_version": "1.0.0",
     "season": "2026"
   },
   "bets": [
     {
-      "game_date": "2026-12-21",
-      "game_time": "9:00 PM ET",
-      "game": "UTA @ VAN",
-      "home_team": "VAN",
-      "away_team": "UTA",
+      "game_date": "2026-12-22",
+      "game_time": "7:00 PM ET",
+      "game": "STL @ TBL",
+      "home_team": "TBL",
+      "away_team": "STL",
       "bet_type": "Moneyline",
-      "pick": "VAN",
-      "confidence": 0.3532,
-      "edge": 0.0455,
+      "pick": "STL",
+      "confidence": 0.3887,
+      "edge": 0.0553,
       "tier": "Strong",
-      "odds": "+225",
+      "odds": "+200",
+      "line": null,
+      "notes": "Legacy"
+    },
+    {
+      "game_date": "2026-12-22",
+      "game_time": "7:00 PM ET",
+      "game": "MTL @ CBJ",
+      "home_team": "CBJ",
+      "away_team": "MTL",
+      "bet_type": "Moneyline",
+      "pick": "CBJ",
+      "confidence": 0.4564,
+      "edge": 0.0327,
+      "tier": "Strong",
+      "odds": "+136",
+      "line": null,
+      "notes": "Legacy"
+    },
+    {
+      "game_date": "2026-12-22",
+      "game_time": "9:40 PM ET",
+      "game": "SJS @ SEA",
+      "home_team": "SEA",
+      "away_team": "SJS",
+      "bet_type": "Moneyline",
+      "pick": "SEA",
+      "confidence": 0.5311,
+      "edge": 0.036,
+      "tier": "Strong",
+      "odds": "+102",
       "line": null,
       "notes": "Legacy"
     }
