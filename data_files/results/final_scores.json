@@ -2918,5 +2918,30 @@
     "away_goals": 5,
     "home_goals": 3,
     "period_type": "REG"
+  },
+  "2026-12-21|FLA|STL": {
+    "away_goals": 7,
+    "home_goals": 5,
+    "period_type": "REG"
+  },
+  "2026-12-21|PHI|CBJ": {
+    "away_goals": 4,
+    "home_goals": 3,
+    "period_type": "OT"
+  },
+  "2026-12-21|TOR|WSH": {
+    "away_goals": 3,
+    "home_goals": 0,
+    "period_type": "REG"
+  },
+  "2026-12-21|VAN|UTA": {
+    "away_goals": 1,
+    "home_goals": 5,
+    "period_type": "REG"
+  },
+  "2026-12-21|VGK|CAR": {
+    "away_goals": 1,
+    "home_goals": 4,
+    "period_type": "REG"
   }
 }
