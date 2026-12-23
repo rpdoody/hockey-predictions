@@ -1,55 +1,10 @@
 {
   "meta": {
     "sport": "NHL",
-    "generated_at": "2026-12-22T11:33:53.771456+00:00",
+    "generated_at": "2026-12-23T07:02:04.964368+00:00",
     "model_version": "1.0.0",
-    "season": "2026"
+    "season": "2026",
+    "notes": "No NHL picks for 2026-12-23"
   },
-  "bets": [
-    {
-      "game_date": "2026-12-22",
-      "game_time": "7:00 PM ET",
-      "game": "STL @ TBL",
-      "home_team": "TBL",
-      "away_team": "STL",
-      "bet_type": "Moneyline",
-      "pick": "STL",
-      "confidence": 0.3887,
-      "edge": 0.0553,
-      "tier": "Strong",
-      "odds": "+200",
-      "line": null,
-      "notes": "Legacy"
-    },
-    {
-      "game_date": "2026-12-22",
-      "game_time": "7:00 PM ET",
-      "game": "MTL @ CBJ",
-      "home_team": "CBJ",
-      "away_team": "MTL",
-      "bet_type": "Moneyline",
-      "pick": "CBJ",
-      "confidence": 0.4564,
-      "edge": 0.0327,
-      "tier": "Strong",
-      "odds": "+136",
-      "line": null,
-      "notes": "Legacy"
-    },
-    {
-      "game_date": "2026-12-22",
-      "game_time": "9:40 PM ET",
-      "game": "SJS @ SEA",
-      "home_team": "SEA",
-      "away_team": "SJS",
-      "bet_type": "Moneyline",
-      "pick": "SEA",
-      "confidence": 0.5311,
-      "edge": 0.036,
-      "tier": "Strong",
-      "odds": "+102",
-      "line": null,
-      "notes": "Legacy"
-    }
-  ]
+  "bets": []
 }
