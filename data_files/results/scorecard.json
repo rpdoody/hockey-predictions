@@ -1,34 +1,34 @@
 {
   "which": "last",
   "min_edge": 0.03,
-  "games_logged": 635,
-  "games_scored": 587,
-  "games_pending": 48,
+  "games_logged": 640,
+  "games_scored": 598,
+  "games_pending": 42,
   "overall": {
     "probabilities": {
-      "n": 586,
+      "n": 597,
       "p_raw": {
-        "brier": 0.2408,
-        "log_loss": 0.6746
+        "brier": 0.2415,
+        "log_loss": 0.6758
       },
       "p_used": {
-        "brier": 0.2363,
-        "log_loss": 0.6653
+        "brier": 0.2371,
+        "log_loss": 0.6669
       },
       "p_market": {
-        "brier": 0.2332,
-        "log_loss": 0.6586
+        "brier": 0.2342,
+        "log_loss": 0.6607
       }
     },
     "bets": {
-      "n": 45,
-      "wins": 15,
-      "hit_rate": 0.3333,
-      "units": -7.87,
-      "roi": -0.1748,
-      "avg_edge": 0.0392,
-      "clv_n": 45,
-      "avg_clv": -0.0073
+      "n": 48,
+      "wins": 17,
+      "hit_rate": 0.3542,
+      "units": -5.51,
+      "roi": -0.1147,
+      "avg_edge": 0.0393,
+      "clv_n": 48,
+      "avg_clv": -0.0067
     }
   },
   "by_segment": {
@@ -88,31 +88,31 @@
     },
     "established": {
       "probabilities": {
-        "n": 241,
+        "n": 252,
         "p_raw": {
-          "brier": 0.2436,
-          "log_loss": 0.6804
+          "brier": 0.2449,
+          "log_loss": 0.6831
         },
         "p_used": {
-          "brier": 0.2389,
-          "log_loss": 0.6709
+          "brier": 0.2407,
+          "log_loss": 0.6745
         },
         "p_market": {
-          "brier": 0.2356,
-          "log_loss": 0.6639
+          "brier": 0.2378,
+          "log_loss": 0.6685
         }
       },
       "bets": {
-        "n": 14,
-        "wins": 5,
-        "hit_rate": 0.3571,
-        "units": -0.66,
-        "roi": -0.0469,
-        "avg_edge": 0.0395,
-        "clv_n": 14,
-        "avg_clv": -0.0128
+        "n": 17,
+        "wins": 7,
+        "hit_rate": 0.4118,
+        "units": 1.7,
+        "roi": 0.1002,
+        "avg_edge": 0.0398,
+        "clv_n": 17,
+        "avg_clv": -0.0102
       }
     }
   },
-  "generated_at": "2026-12-22T10:34:24+00:00"
+  "generated_at": "2026-12-23T10:34:21+00:00"
 }
