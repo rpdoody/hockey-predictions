@@ -1,9 +1,9 @@
 {
   "which": "last",
   "min_edge": 0.03,
-  "games_logged": 640,
+  "games_logged": 648,
   "games_scored": 598,
-  "games_pending": 42,
+  "games_pending": 50,
   "overall": {
     "probabilities": {
       "n": 597,
@@ -114,5 +114,5 @@
       }
     }
   },
-  "generated_at": "2026-12-23T10:34:21+00:00"
+  "generated_at": "2026-12-24T10:35:18+00:00"
 }
