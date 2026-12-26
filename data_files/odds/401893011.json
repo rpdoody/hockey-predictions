@@ -1,0 +1,20 @@
+{
+  "game_id": "401893011",
+  "home_team": "ANA",
+  "away_team": "COL",
+  "start_time": "2026-12-28T01:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-26T17:03:34+00:00",
+      "provider": "Draft Kings",
+      "home_ml": 136,
+      "away_ml": -162,
+      "total": 6.5,
+      "over_odds": -135,
+      "under_odds": 114,
+      "home_pl_odds": -192,
+      "away_pl_odds": 160,
+      "home_pl_line": 1.5
+    }
+  ]
+}
