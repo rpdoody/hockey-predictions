@@ -83,6 +83,39 @@ def fair_two_way(odds_a: int, odds_b: int) -> float:
     return a / (a + b)
 
 
+def alt_total(row: dict, shift: float = 1.0) -> Optional[dict]:
+    '''Model and estimated market win % for an alternate total on the same side as a graded Total row.
+
+    An Over bet moves the line down by `shift` (Over 6.5 -> Over 5.5); an Under bet moves it up.
+    The market number is an estimate, not a quote: the goal rate is scaled until the model
+    distribution reproduces the vig-free main-line price, then that distribution prices the alt line.
+    '''
+    if row.get('market') != 'Total' or not row.get('xg') or row.get('line') is None:
+        return None
+    home_xg, away_xg = row['xg']
+    ot_share, en_share = row.get('shares', (OT_SHARE, EN_SHARE))
+    line = float(row['line'])
+    over_bet = row['bet_side'] == 'Over'
+    alt_line = line - shift if over_bet else line + shift
+
+    def over_share(scale: float, at: float) -> float:
+        over, under, _ = total_probs(model_distribution(home_xg * scale, away_xg * scale, ot_share, en_share), at)
+        return over / (over + under) if over + under > 0 else 0.5
+
+    low, high = 0.3, 3.0
+    for _ in range(30):
+        mid = (low + high) / 2
+        if over_share(mid, line) < row['market_p']:
+            low = mid
+        else:
+            high = mid
+    scale = (low + high) / 2
+    model_over, market_over = over_share(1.0, alt_line), over_share(scale, alt_line)
+    if not over_bet:
+        model_over, market_over = 1 - model_over, 1 - market_over
+    return {'line': alt_line, 'bet_side': row['bet_side'], 'model_p': model_over, 'market_p': market_over}
+
+
 def settled_totals(score: dict) -> set:
     '''Totals a sportsbook could have settled on; a shootout goal never counts.'''
     home, away = score['home_goals'], score['away_goals']
@@ -199,6 +232,8 @@ def grade_games(
                     total_probs(dist, line), winner, min_edge, stake,
                 )
                 if row:
+                    row['xg'] = (home_xg, away_xg)
+                    row['shares'] = (ot_share, en_share)
                     rows.append(row)
             home_line, source = home_spread_line(snap)
             if home_line is not None:
