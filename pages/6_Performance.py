@@ -10,7 +10,7 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from footer import add_betting_oracle_footer
 from src.utils.odds_storage import get_game_odds_history
-from src.utils.totals_puckline import grade_games, summarize, MIN_EDGE
+from src.utils.totals_puckline import alt_total, grade_games, summarize, MIN_EDGE
 from src.utils.totals_diagnostics import blend_weight, calibration_table, total_bias, tune_goal_scale
 from src.utils.daily_goals import daily_goal_projection
 from src.utils.day_record import day_record
@@ -196,18 +196,41 @@ def line_text(value):
         return '' if value is None else str(value)
 
 
+ALT_LABEL = 'Total (alt, est.)'
+
+
+def upcoming_table_rows(bets):
+    '''One row per upcoming bet, with an estimated alternate-total row right under each Total.'''
+    table_rows = []
+    for r in bets:
+        table_rows.append({
+            'Date': r['date'], 'Game': r['game'], 'Market': r['market'], 'Bet': r['bet_side'],
+            'Line': line_text(r['line']), 'Odds': format(r['bet_odds'], '+d'),
+            'Model win %': format(picked_side_probs(r)[0], '.1%'),
+            'Market win %': format(picked_side_probs(r)[1], '.1%'),
+            'Edge': format(r['edge'], '+.1%'), 'Stage': r['stage'],
+        })
+        alt = alt_total(r)
+        if alt:
+            table_rows.append({
+                'Date': r['date'], 'Game': r['game'], 'Market': ALT_LABEL, 'Bet': alt['bet_side'],
+                'Line': line_text(alt['line']), 'Odds': 'n/a',
+                'Model win %': format(alt['model_p'], '.1%'),
+                'Market win %': format(alt['market_p'], '.1%'),
+                'Edge': format(alt['model_p'] - alt['market_p'], '+.1%'), 'Stage': r['stage'],
+            })
+    return table_rows
+
+
 if upcoming:
-    st.dataframe(bold_model_win_by_market(pd.DataFrame([{
-        'Date': r['date'], 'Game': r['game'], 'Market': r['market'], 'Bet': r['bet_side'],
-        'Line': line_text(r['line']), 'Odds': format(r['bet_odds'], '+d'),
-        'Model win %': format(picked_side_probs(r)[0], '.1%'),
-        'Market win %': format(picked_side_probs(r)[1], '.1%'),
-        'Edge': format(r['edge'], '+.1%'), 'Stage': r['stage'],
-    } for r in upcoming])), width='stretch', hide_index=True)
+    st.dataframe(bold_model_win_by_market(pd.DataFrame(upcoming_table_rows(upcoming))), width='stretch', hide_index=True)
     st.caption(
         'Simulated and unvalidated. Odds come from the last snapshot saved when the pick was logged, so confirm '
         'the current line and price before betting. Only games where both teams have played 20 or more games are shown. '
-        'Model win % is bold in the bands that have paid off so far: 50-60% for totals, 40-45% and 50-60% for puck lines.'
+        'Model win % is bold in the bands that have paid off so far: 50-60% for totals, 40-45% and 50-60% for puck lines. '
+        'The alt row under each Total moves the line one goal toward the bet (Over 6.5 shows Over 5.5, Under 6.5 shows '
+        'Under 7.5). Its model % is computed from the same expected goals; its market % is an estimate, not a quote, built '
+        'by fitting the goal distribution to the main line price, and there is no alt price, so odds show n/a.'
     )
 else:
     st.info('No upcoming totals or puck-line bets meet the edge threshold yet.')
