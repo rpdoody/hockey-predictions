@@ -1,0 +1,20 @@
+{
+  "game_id": "401893027",
+  "home_team": "UTA",
+  "away_team": "NJD",
+  "start_time": "2026-12-30T02:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-28T17:03:33+00:00",
+      "provider": "DraftKings",
+      "home_ml": -108,
+      "away_ml": -112,
+      "total": 6.5,
+      "over_odds": -112,
+      "under_odds": -108,
+      "home_pl_odds": -265,
+      "away_pl_odds": 215,
+      "home_pl_line": 1.5
+    }
+  ]
+}
