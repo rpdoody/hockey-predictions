@@ -1,23 +1,23 @@
 {
   "meta": {
     "sport": "NHL",
-    "generated_at": "2026-12-27T11:33:39.765797+00:00",
+    "generated_at": "2026-12-28T07:02:29.615519+00:00",
     "model_version": "1.0.0",
     "season": "2026"
   },
   "bets": [
     {
-      "game_date": "2026-12-27",
-      "game_time": "7:00 PM ET",
-      "game": "OTT @ NYI",
-      "home_team": "NYI",
-      "away_team": "OTT",
+      "game_date": "2026-12-28",
+      "game_time": "9:30 PM ET",
+      "game": "LAK @ VAN",
+      "home_team": "VAN",
+      "away_team": "LAK",
       "bet_type": "Moneyline",
-      "pick": "NYI",
-      "confidence": 0.4323,
-      "edge": 0.0535,
+      "pick": "VAN",
+      "confidence": 0.3746,
+      "edge": 0.0357,
       "tier": "Strong",
-      "odds": "+164",
+      "odds": "+195",
       "line": null,
       "notes": "Legacy"
     }
