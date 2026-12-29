@@ -1,34 +1,34 @@
 {
   "which": "last",
   "min_edge": 0.03,
-  "games_logged": 679,
-  "games_scored": 616,
-  "games_pending": 63,
+  "games_logged": 688,
+  "games_scored": 623,
+  "games_pending": 65,
   "overall": {
     "probabilities": {
-      "n": 615,
+      "n": 622,
       "p_raw": {
-        "brier": 0.2414,
-        "log_loss": 0.6758
+        "brier": 0.2413,
+        "log_loss": 0.6755
       },
       "p_used": {
-        "brier": 0.2375,
-        "log_loss": 0.6677
+        "brier": 0.2373,
+        "log_loss": 0.6671
       },
       "p_market": {
-        "brier": 0.235,
-        "log_loss": 0.6623
+        "brier": 0.2346,
+        "log_loss": 0.6614
       }
     },
     "bets": {
-      "n": 49,
+      "n": 50,
       "wins": 18,
-      "hit_rate": 0.3673,
-      "units": -3.87,
-      "roi": -0.0789,
-      "avg_edge": 0.0396,
-      "clv_n": 49,
-      "avg_clv": -0.0066
+      "hit_rate": 0.36,
+      "units": -4.87,
+      "roi": -0.0973,
+      "avg_edge": 0.0395,
+      "clv_n": 50,
+      "avg_clv": -0.0065
     }
   },
   "by_segment": {
@@ -88,31 +88,31 @@
     },
     "established": {
       "probabilities": {
-        "n": 270,
+        "n": 277,
         "p_raw": {
-          "brier": 0.2446,
-          "log_loss": 0.6825
+          "brier": 0.2443,
+          "log_loss": 0.6817
         },
         "p_used": {
-          "brier": 0.2414,
-          "log_loss": 0.6758
+          "brier": 0.2407,
+          "log_loss": 0.6742
         },
         "p_market": {
-          "brier": 0.2394,
-          "log_loss": 0.6717
+          "brier": 0.2383,
+          "log_loss": 0.6694
         }
       },
       "bets": {
-        "n": 18,
+        "n": 19,
         "wins": 8,
-        "hit_rate": 0.4444,
-        "units": 3.34,
-        "roi": 0.1857,
-        "avg_edge": 0.0406,
-        "clv_n": 18,
-        "avg_clv": -0.0096
+        "hit_rate": 0.4211,
+        "units": 2.34,
+        "roi": 0.1233,
+        "avg_edge": 0.0403,
+        "clv_n": 19,
+        "avg_clv": -0.0091
       }
     }
   },
-  "generated_at": "2026-12-28T10:34:47+00:00"
+  "generated_at": "2026-12-29T10:37:03+00:00"
 }
