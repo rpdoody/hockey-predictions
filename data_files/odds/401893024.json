@@ -63,6 +63,18 @@
       "home_pl_odds": -170,
       "away_pl_odds": 142,
       "home_pl_line": 1.5
+    },
+    {
+      "timestamp": "2026-12-29T23:04:02+00:00",
+      "provider": "Draft Kings",
+      "home_ml": 140,
+      "away_ml": -166,
+      "total": 6.5,
+      "over_odds": 105,
+      "under_odds": -125,
+      "home_pl_odds": -170,
+      "away_pl_odds": 142,
+      "home_pl_line": 1.5
     }
   ]
 }
