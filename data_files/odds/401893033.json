@@ -1,0 +1,20 @@
+{
+  "game_id": "401893033",
+  "home_team": "VAN",
+  "away_team": "SEA",
+  "start_time": "2026-12-31T02:30Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-29T17:03:43+00:00",
+      "provider": "Draft Kings",
+      "home_ml": -108,
+      "away_ml": -112,
+      "total": 6.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "home_pl_odds": -238,
+      "away_pl_odds": 195,
+      "home_pl_line": 1.5
+    }
+  ]
+}

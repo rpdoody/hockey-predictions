@@ -1,0 +1,20 @@
+{
+  "game_id": "401893030",
+  "home_team": "NYI",
+  "away_team": "WSH",
+  "start_time": "2026-12-30T21:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-29T17:03:43+00:00",
+      "provider": "Draft Kings",
+      "home_ml": 114,
+      "away_ml": -135,
+      "total": 6.5,
+      "over_odds": 105,
+      "under_odds": -125,
+      "home_pl_odds": -218,
+      "away_pl_odds": 180,
+      "home_pl_line": 1.5
+    }
+  ]
+}
