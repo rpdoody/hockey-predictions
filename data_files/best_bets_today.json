@@ -1,25 +1,10 @@
 {
   "meta": {
     "sport": "NHL",
-    "generated_at": "2026-12-28T11:33:51.712787+00:00",
+    "generated_at": "2026-12-29T07:01:44.690558+00:00",
     "model_version": "1.0.0",
-    "season": "2026"
+    "season": "2026",
+    "notes": "No NHL picks for 2026-12-29"
   },
-  "bets": [
-    {
-      "game_date": "2026-12-28",
-      "game_time": "9:30 PM ET",
-      "game": "LAK @ VAN",
-      "home_team": "VAN",
-      "away_team": "LAK",
-      "bet_type": "Moneyline",
-      "pick": "VAN",
-      "confidence": 0.3746,
-      "edge": 0.0357,
-      "tier": "Strong",
-      "odds": "+195",
-      "line": null,
-      "notes": "Legacy"
-    }
-  ]
+  "bets": []
 }
