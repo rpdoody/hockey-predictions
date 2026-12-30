@@ -1,0 +1,20 @@
+{
+  "game_id": "401893041",
+  "home_team": "DAL",
+  "away_team": "NYR",
+  "start_time": "2027-01-01T02:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-30T17:03:19+00:00",
+      "provider": "Draft Kings",
+      "home_ml": -162,
+      "away_ml": 136,
+      "total": 5.5,
+      "over_odds": -115,
+      "under_odds": -105,
+      "home_pl_odds": 160,
+      "away_pl_odds": -192,
+      "home_pl_line": -1.5
+    }
+  ]
+}

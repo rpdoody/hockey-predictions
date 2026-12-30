@@ -1,0 +1,20 @@
+{
+  "game_id": "401893037",
+  "home_team": "TBL",
+  "away_team": "MTL",
+  "start_time": "2026-12-31T19:00Z",
+  "snapshots": [
+    {
+      "timestamp": "2026-12-30T17:03:19+00:00",
+      "provider": "Draft Kings",
+      "home_ml": -135,
+      "away_ml": 114,
+      "total": 5.5,
+      "over_odds": -125,
+      "under_odds": 105,
+      "home_pl_odds": 170,
+      "away_pl_odds": -205,
+      "home_pl_line": -1.5
+    }
+  ]
+}
