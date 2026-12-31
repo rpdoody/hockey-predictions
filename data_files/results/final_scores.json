@@ -3178,5 +3178,30 @@
     "away_goals": 2,
     "home_goals": 5,
     "period_type": "REG"
+  },
+  "2026-12-30|BOS|EDM": {
+    "away_goals": 4,
+    "home_goals": 1,
+    "period_type": "REG"
+  },
+  "2026-12-30|FLA|BUF": {
+    "away_goals": 3,
+    "home_goals": 4,
+    "period_type": "SO"
+  },
+  "2026-12-30|LAK|TOR": {
+    "away_goals": 2,
+    "home_goals": 3,
+    "period_type": "REG"
+  },
+  "2026-12-30|NYI|WSH": {
+    "away_goals": 4,
+    "home_goals": 2,
+    "period_type": "REG"
+  },
+  "2026-12-30|VAN|SEA": {
+    "away_goals": 1,
+    "home_goals": 3,
+    "period_type": "REG"
   }
 }
