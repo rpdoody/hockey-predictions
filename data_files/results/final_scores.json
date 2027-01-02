@@ -3243,5 +3243,30 @@
     "away_goals": 4,
     "home_goals": 2,
     "period_type": "REG"
+  },
+  "2027-01-01|ANA|NJD": {
+    "away_goals": 1,
+    "home_goals": 3,
+    "period_type": "REG"
+  },
+  "2027-01-01|CHI|BOS": {
+    "away_goals": 2,
+    "home_goals": 3,
+    "period_type": "REG"
+  },
+  "2027-01-01|NSH|FLA": {
+    "away_goals": 3,
+    "home_goals": 4,
+    "period_type": "SO"
+  },
+  "2027-01-01|PIT|MIN": {
+    "away_goals": 5,
+    "home_goals": 2,
+    "period_type": "REG"
+  },
+  "2027-01-01|SJS|PHI": {
+    "away_goals": 2,
+    "home_goals": 1,
+    "period_type": "REG"
   }
 }
