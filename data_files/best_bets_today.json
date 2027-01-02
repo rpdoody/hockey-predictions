@@ -1,7 +1,7 @@
 {
   "meta": {
     "sport": "NHL",
-    "generated_at": "2027-01-02T07:01:34.581115+00:00",
+    "generated_at": "2027-01-02T11:33:14.997294+00:00",
     "model_version": "1.0.0",
     "season": "2027"
   },
@@ -18,6 +18,21 @@
       "edge": 0.0312,
       "tier": "Strong",
       "odds": "+285",
+      "line": null,
+      "notes": "Legacy"
+    },
+    {
+      "game_date": "2027-01-02",
+      "game_time": "7:00 PM ET",
+      "game": "TOR @ SJS",
+      "home_team": "SJS",
+      "away_team": "TOR",
+      "bet_type": "Moneyline",
+      "pick": "SJS",
+      "confidence": 0.4792,
+      "edge": 0.0327,
+      "tier": "Strong",
+      "odds": "+124",
       "line": null,
       "notes": "Legacy"
     },
