@@ -1,10 +1,40 @@
 {
   "meta": {
     "sport": "NHL",
-    "generated_at": "2027-01-01T11:33:20.982239+00:00",
+    "generated_at": "2027-01-02T07:01:34.581115+00:00",
     "model_version": "1.0.0",
-    "season": "2027",
-    "notes": "No NHL picks for 2027-01-01"
+    "season": "2027"
   },
-  "bets": []
+  "bets": [
+    {
+      "game_date": "2027-01-02",
+      "game_time": "7:00 PM ET",
+      "game": "NSH @ CAR",
+      "home_team": "CAR",
+      "away_team": "NSH",
+      "bet_type": "Moneyline",
+      "pick": "NSH",
+      "confidence": 0.2909,
+      "edge": 0.0312,
+      "tier": "Strong",
+      "odds": "+285",
+      "line": null,
+      "notes": "Legacy"
+    },
+    {
+      "game_date": "2027-01-02",
+      "game_time": "10:00 PM ET",
+      "game": "VAN @ UTA",
+      "home_team": "UTA",
+      "away_team": "VAN",
+      "bet_type": "Moneyline",
+      "pick": "VAN",
+      "confidence": 0.3095,
+      "edge": 0.0392,
+      "tier": "Strong",
+      "odds": "+270",
+      "line": null,
+      "notes": "Legacy"
+    }
+  ]
 }
